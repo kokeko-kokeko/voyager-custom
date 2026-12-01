@@ -9,10 +9,16 @@ case "${1}" in
           declare -r product="wireless_voyager"
           declare -r keymap="5LXY6"
           ;;
-     *)
-          # default
+     "v2")
+          # the layout that I do it. V2
           declare -r vendor="zsa"
           declare -r product="voyager"
           declare -r keymap="XYZDP"
+          ;;
+     *)
+          # no hit error exit
+          echo "no hit spec arg, exit, see __conf_case.sh"
+          echo ""
+          exit 1
           ;;
 esac
