@@ -2,8 +2,9 @@
 # no-exec, only use with source
 
 case "${1}" in
-     "wlvr")
+     "wlvr" | "vrwl")
           # WireLess Voyager Reference
+          # Voyager Reference WireLess
           declare -r vendor="zsa"
           declare -r product="wireless_voyager"
           declare -r keymap="5LXY6"
