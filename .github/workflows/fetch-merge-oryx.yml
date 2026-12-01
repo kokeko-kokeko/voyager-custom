@@ -1,5 +1,7 @@
 name: Fetch merge oryx
 
+run-name: keymap ${{ github.event.inputs.layout_id }} on ${{ github.event.inputs.layout_geometry }}
+
 on:
   workflow_dispatch:
     inputs:
