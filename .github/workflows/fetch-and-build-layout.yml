@@ -1,6 +1,6 @@
 name: Fetch and build layout
 
-run-name: layout_id ${{ github.event.inputs.layout_id }} on ${{ github.event.inputs.layout_geometry }}
+run-name: Layout_id ${{ github.event.inputs.layout_id }} on ${{ github.event.inputs.layout_geometry }} Keyboard
 
 on:
   workflow_dispatch:
