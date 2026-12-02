@@ -1,6 +1,6 @@
 name: Fetch oryx
 
-run-name: Layout_id ${{ github.event.inputs.layout_id }} on ${{ github.event.inputs.layout_geometry }} Keyboard
+run-name: Layout id ${{ github.event.inputs.layout_id }} on ${{ github.event.inputs.layout_geometry }} Keyboard
 
 on:
   workflow_dispatch:
