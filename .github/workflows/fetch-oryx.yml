@@ -1,6 +1,6 @@
 name: Fetch oryx
 
-run-name: ${{ github.event.inputs.layout_id }} on ${{ github.event.inputs.layout_geometry }}, Fetch oryx
+run-name: "Fetch oryx : ${{ github.event.inputs.layout_id }} on ${{ github.event.inputs.layout_geometry }}"
 
 on:
   workflow_dispatch:

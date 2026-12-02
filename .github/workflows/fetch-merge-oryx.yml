@@ -1,6 +1,6 @@
 name: Fetch merge oryx
 
-run-name: ${{ github.event.inputs.layout_id }} on ${{ github.event.inputs.layout_geometry }}, Fetch merge oryx
+run-name: "Fetch merge oryx : ${{ github.event.inputs.layout_id }} on ${{ github.event.inputs.layout_geometry }}"
 
 on:
   workflow_dispatch:
