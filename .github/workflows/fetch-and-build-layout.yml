@@ -1,6 +1,6 @@
 name: Fetch and build layout
 
-run-name: Fetch and build layout\: ${{ github.event.inputs.layout_id }} on ${{ github.event.inputs.layout_geometry }}
+run-name: "Fetch and build layout: ${{ github.event.inputs.layout_id }} on ${{ github.event.inputs.layout_geometry }}"
 
 on:
   workflow_dispatch:
