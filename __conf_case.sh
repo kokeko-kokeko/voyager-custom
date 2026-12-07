@@ -21,6 +21,12 @@ case "${1}" in
           declare -r product="wireless_voyager"
           declare -r keymap="nyqdb"
           ;;
+     "v3_wired")
+          # the layout that I do it. V3
+          declare -r vendor="zsa"
+          declare -r product="voyager"
+          declare -r keymap="v3_wired"
+          ;;
      "v2")
           # the layout that I do it. V2
           declare -r vendor="zsa"

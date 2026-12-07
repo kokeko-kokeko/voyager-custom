@@ -9,7 +9,11 @@ enum custom_keycodes {
   RGB_SLD = ZSA_SAFE_RANGE,
 };
 
-
+// compat to wired
+#if defined(KEYBOARD_zsa_voyager)
+#    define BT_MENU KC_NO
+#    define ZSA_SHP MT(MOD_LSFT | MOD_LCTL, KC_H)
+#endif
 
 
 const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
