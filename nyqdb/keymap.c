@@ -141,3 +141,18 @@ bool process_record_zsa_oryx(uint16_t keycode, keyrecord_t *record) {
   }
   return true;
 }
+
+// -----------------------------------------------------------------------------
+//
+// layer count, mouse layer check, use literal value here
+//
+// -----------------------------------------------------------------------------
+
+#include "core_ext/layer/phys_layer.h"
+
+// enum for layer define sync oryx side
+#define ORYX_LAYER_COUNT (sizeof(keymaps) / sizeof(keymaps[0]))
+_Static_assert(PHYS_LAYER_COUNT == ORYX_LAYER_COUNT, "C code and ORYX physical layer count missmatch!!");
+
+_Static_assert(PHYS_LAYER_Mouse_L == AUTOMOUSE_LAYER_TRACKPAD, "Auto Mouse trackpad layer missmatch!!");
+_Static_assert(PHYS_LAYER_Mouse_R == AUTOMOUSE_LAYER_TRACKBALL, "Auto Mouse trackball layer missmatch!!");
