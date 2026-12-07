@@ -12,8 +12,7 @@ OS_DETECTION_ENABLE = yes
 
 SRC += addons/exec_halt/exec_halt_voyager.c
 SRC += addons/firmware_map/firmware_map_voyager.c
-SRC += addons/flexible_behavior/flexible_behavior_os_locale_voyager.c
-SRC += addons/flexible_behavior/flexible_behavior_os_locale.c
+
 SRC += addons/ime_state_sync/ime_state_sync_voyager.c
 SRC += addons/ime_state_sync/ime_state_sync.c
 SRC += addons/layer/layer_caps_word.c
@@ -23,7 +22,8 @@ SRC += addons/rgb_matrix/mouse_button_indicator_voyager.c
 SRC += addons/rgb_matrix/pos_press_overlay_voyager.c
 
 #SRC += core_ext/debounce/custom_debounce_voyager.c
-
+SRC += core_ext/flexible_behavior/flexible_behavior_os_locale_voyager.c
+SRC += core_ext/flexible_behavior/flexible_behavior_os_locale.c
 SRC += core_ext/layer/virt_layer.c
 SRC += core_ext/pos/get_pos_from_keyrecord_voyager.c
 SRC += core_ext/rgb_matrix/fade_matrix.c
