@@ -1,0 +1,1 @@
+../nyqdb/rules.mk
