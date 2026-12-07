@@ -14,11 +14,11 @@ case "${1}" in
           declare -r product="voyager"
           declare -r keymap="v3_wired"
           ;;
-     "legacy_v2" | "v2_wired")
+     "legacy_v2" | "v2")
           # the layout that I do it. V2
           declare -r vendor="zsa"
           declare -r product="voyager"
-          declare -r keymap="v2_wired"
+          declare -r keymap="v2"
           ;;
 
      ## dafault map for test
