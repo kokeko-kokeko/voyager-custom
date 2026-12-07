@@ -2,11 +2,11 @@
 # no-exec, only use with source
 
 case "${1}" in
-     "v3")
+     "v3" | "v3_wireless")
           # the layout that I do it. V3
           declare -r vendor="zsa"
           declare -r product="wireless_voyager"
-          declare -r keymap="nyqdb"
+          declare -r keymap="v3_wireless"
           ;;
      "v3_wired")
           # the layout that I do it. V3
@@ -14,11 +14,11 @@ case "${1}" in
           declare -r product="voyager"
           declare -r keymap="v3_wired"
           ;;
-     "v2")
+     "v2" | "v2_wired")
           # the layout that I do it. V2
           declare -r vendor="zsa"
           declare -r product="voyager"
-          declare -r keymap="XYZDP"
+          declare -r keymap="v2_wired"
           ;;
 
      "wlvr" | "vrwl")
