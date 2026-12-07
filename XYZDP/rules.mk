@@ -23,7 +23,6 @@ SRC += addons/rgb_matrix/color_palette_voyager.c
 SRC += addons/rgb_matrix/layer_mod_overlay_voyager.c
 SRC += addons/rgb_matrix/mouse_button_indicator_voyager.c
 SRC += addons/rgb_matrix/pos_press_overlay_voyager.c
-SRC += addons/status_led/connection_layer_os_swap_status.c
 
 SRC += core_ext/debounce/custom_debounce_voyager.c
 SRC += core_ext/layer/virt_layer.c
