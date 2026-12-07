@@ -15,12 +15,10 @@
 #include "addons/rgb_matrix/layer_mod_overlay.h"
 #include "addons/rgb_matrix/mouse_button_indicator.h"
 #include "addons/rgb_matrix/pos_press_overlay.h"
-#include "addons/status_led/connection_layer_os_swap_status.h"
 
 #include "core_ext/layer/virt_layer.h"
 #include "core_ext/rgb_matrix/fade_matrix.h"
 #include "core_ext/status_led/status_led.h"
-#include "core_ext/trackball/split_txn_trackball.h"
 
 // access to voyager system-side flag
 //extern keyboard_config_t keyboard_config;
@@ -45,22 +43,19 @@ void keyboard_post_init_user(void) {
   keyboard_post_init_exec_halt();
   keyboard_post_init_layer_caps_word();
   keyboard_post_init_pos_press_overlay();
-  keyboard_post_init_connection_layer_os_swap_status();
 
   // core_ext
   keyboard_post_init_fade_matrix();
   keyboard_post_init_status_led();
-  keyboard_post_init_split_txn_trackball();
 }
 
 void matrix_scan_user(void) {
-  matrix_scan_split_txn_trackball();
+
 }
 
 bool process_detected_host_os_user(os_variant_t detected_os) {
   // addons
   if (process_detected_host_os_flexible_behavior_os_locale(detected_os) == false) return false;
-  if (process_detected_host_os_connection_layer_os_swap_status(detected_os) == false) return false;
 
   // core_ext
   if (process_detected_host_os_fade_matrix(detected_os) == false) return false;
@@ -76,11 +71,9 @@ layer_state_t layer_state_set_user(layer_state_t state) {
   state = layer_state_set_exec_halt(state);
   state = layer_state_set_layer_caps_word(state);
   state = layer_state_set_color_palette(state);
-  state = layer_state_set_connection_layer_os_swap_status(state);
 
   // core_ext
   state = layer_state_set_fade_matrix(state);
-  state = layer_state_set_split_txn_trackball(state);
   
   return state;
 }
@@ -146,7 +139,6 @@ report_mouse_t pointing_device_task_user(report_mouse_t mouse_report) {
 void housekeeping_task_user(void) {
   housekeeping_task_ime_state_sync();
   housekeeping_task_pos_press_overlay();
-  housekeeping_task_connection_layer_os_swap_status();
   
   housekeeping_task_fade_matrix();
   housekeeping_task_status_led();
