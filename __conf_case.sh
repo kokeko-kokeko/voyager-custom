@@ -14,13 +14,14 @@ case "${1}" in
           declare -r product="voyager"
           declare -r keymap="v3_wired"
           ;;
-     "v2" | "v2_wired")
+     "legacy_v2" | "v2_wired")
           # the layout that I do it. V2
           declare -r vendor="zsa"
           declare -r product="voyager"
           declare -r keymap="v2_wired"
           ;;
 
+     ## dafault map for test
      "wlvr" | "vrwl")
           # WireLess Voyager Reference
           # Voyager Reference WireLess
