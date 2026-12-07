@@ -1,7 +1,7 @@
 CONSOLE_ENABLE = no
 COMMAND_ENABLE = no
 ORYX_ENABLE = yes
-RGB_MATRIX_CUSTOM_KB = yes
+#RGB_MATRIX_CUSTOM_KB = yes
 SPACE_CADET_ENABLE = no
 
 
@@ -12,7 +12,6 @@ OS_DETECTION_ENABLE = yes
 
 SRC += addons/exec_halt/exec_halt_voyager.c
 SRC += addons/firmware_map/firmware_map_voyager.c
-
 SRC += addons/layer/layer_caps_word.c
 SRC += addons/rgb_matrix/color_palette_voyager.c
 SRC += addons/rgb_matrix/layer_mod_overlay_voyager.c
