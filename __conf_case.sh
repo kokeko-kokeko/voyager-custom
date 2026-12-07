@@ -2,6 +2,13 @@
 # no-exec, only use with source
 
 case "${1}" in
+     "wlvr" | "vrwl")
+          # WireLess Voyager Reference
+          # Voyager Reference WireLess
+          declare -r vendor="zsa"
+          declare -r product="wireless_voyager"
+          declare -r keymap="5LXY6"
+          ;;
      "vr")
           # WireLess Voyager Reference
           # Voyager Reference WireLess
@@ -9,12 +16,11 @@ case "${1}" in
           declare -r product="voyager"
           declare -r keymap="eL7zm"
           ;;
-     "wlvr" | "vrwl")
-          # WireLess Voyager Reference
-          # Voyager Reference WireLess
+     "v3")
+          # the layout that I do it. V3
           declare -r vendor="zsa"
           declare -r product="wireless_voyager"
-          declare -r keymap="5LXY6"
+          declare -r keymap="nyqdb"
           ;;
      "v2")
           # the layout that I do it. V2
