@@ -10,8 +10,7 @@ case "${1}" in
           declare -r keymap="5LXY6"
           ;;
      "vr")
-          # WireLess Voyager Reference
-          # Voyager Reference WireLess
+          # Voyager Reference
           declare -r vendor="zsa"
           declare -r product="voyager"
           declare -r keymap="eL7zm"
