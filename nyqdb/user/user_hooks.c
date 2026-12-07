@@ -8,7 +8,6 @@
 // module impl
 #include "addons/exec_halt/exec_halt.h"
 #include "addons/firmware_map/firmware_map.h"
-#include "addons/ime_state_sync/ime_state_sync.h"
 #include "addons/layer/layer_caps_word.h"
 #include "addons/rgb_matrix/color_palette.h"
 #include "addons/rgb_matrix/layer_mod_overlay.h"
@@ -90,7 +89,6 @@ bool rgb_matrix_indicators_user(void) {
   if (rgb_matrix_indicators_exec_halt() == false) return false;
   if (rgb_matrix_indicators_firmware_map() == false) return false;
   if (rgb_matrix_indicators_mouse_button_indicator() == false) return false;
-  if (rgb_matrix_indicators_ime_state_sync() == false) return false;
   if (rgb_matrix_indicators_layer_mod_overlay() == false) return false;
   if (rgb_matrix_indicators_pos_press_overlay() == false) return false;
 
@@ -99,7 +97,6 @@ bool rgb_matrix_indicators_user(void) {
 
 bool pre_process_record_user(uint16_t keycode, keyrecord_t *record) {
   // addons
-  if (pre_process_record_ime_state_sync(keycode, record) == false) return false;
   if (pre_process_record_layer_caps_word(keycode, record) == false) return false;
   if (pre_process_record_pos_press_overlay(keycode, record) == false) return false;
 
@@ -116,7 +113,6 @@ bool process_record_zsa_oryx(uint16_t keycode, keyrecord_t *record);
 bool process_record_user(uint16_t keycode, keyrecord_t *record) {
   // if (process_record_fade_matrix(keycode, record) == false) return false;
   // addons
-  if (process_record_ime_state_sync(keycode, record) == false) return false;
 
   // core_ext
   if (process_record_flexible_behavior_os_locale(keycode, record) == false) return false;
@@ -126,7 +122,6 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
 }
 
 void post_process_record_user(uint16_t keycode, keyrecord_t *record) {
-  post_process_record_ime_state_sync(keycode, record);
 	
   return;
 }
@@ -138,7 +133,6 @@ report_mouse_t pointing_device_task_user(report_mouse_t mouse_report) {
 }
 
 void housekeeping_task_user(void) {
-  housekeeping_task_ime_state_sync();
   housekeeping_task_pos_press_overlay();
   
   housekeeping_task_fade_matrix();

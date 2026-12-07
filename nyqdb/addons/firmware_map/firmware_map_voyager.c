@@ -11,7 +11,6 @@
 #endif
 
 #include "addons/firmware_map/firmware_map.h"
-#include "addons/ime_state_sync/ime_state_sync.h"
 
 #include "core_ext/layer/virt_layer.h"
 #include "core_ext/pos/get_pos_from_keyrecord.h"
@@ -136,13 +135,13 @@ bool firmware_map_main_keyrecord(const keyrecord_t * const record) {
   }
       
   if (pos == POSITION_ISS_off) {
-    ime_state_sync_disable();
+    //ime_state_sync_disable();
         
     return false;
   }
 
   if (pos == POSITION_ISS_on) {
-    ime_state_sync_enable();
+    //ime_state_sync_enable();
         
     return false;
   }
@@ -298,7 +297,8 @@ bool rgb_matrix_indicators_firmware_map(void) {
   }
 
   // ISS system
-  if (ime_state_sync_is_enabled()) {
+  //if (ime_state_sync_is_enabled()) {
+  if (false) {
     // on
     rgb_matrix_set_color(POSITION_ISS_on, 0, f, 0);
     rgb_matrix_set_color(POSITION_ISS_off, o, o, o);
