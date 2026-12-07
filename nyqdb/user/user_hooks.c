@@ -55,9 +55,9 @@ void matrix_scan_user(void) {
 
 bool process_detected_host_os_user(os_variant_t detected_os) {
   // addons
-  if (process_detected_host_os_flexible_behavior_os_locale(detected_os) == false) return false;
-
+  
   // core_ext
+  if (process_detected_host_os_flexible_behavior_os_locale(detected_os) == false) return false;
   if (process_detected_host_os_fade_matrix(detected_os) == false) return false;
   
   return true;
@@ -116,9 +116,10 @@ bool process_record_zsa_oryx(uint16_t keycode, keyrecord_t *record);
 bool process_record_user(uint16_t keycode, keyrecord_t *record) {
   // if (process_record_fade_matrix(keycode, record) == false) return false;
   // addons
-  if (process_record_flexible_behavior_os_locale(keycode, record) == false) return false;
   if (process_record_ime_state_sync(keycode, record) == false) return false;
 
+  // core_ext
+  if (process_record_flexible_behavior_os_locale(keycode, record) == false) return false;
   if (process_record_zsa_oryx(keycode, record) == false) return false;
   
   return true;
