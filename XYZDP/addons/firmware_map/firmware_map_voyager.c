@@ -17,8 +17,8 @@
 #include "core_ext/pos/get_pos_from_keyrecord.h"
 #include "core_ext/rgb_matrix/fade_matrix.h"
 #include "core_ext/status_led/status_led.h"
-#include "core_ext/trackball/split_txn_trackball.h"
 
+//#include "core_ext/trackball/split_txn_trackball.h"
 #include "navigator_trackpad_common.h"
 
 // mouse jiggler fucn

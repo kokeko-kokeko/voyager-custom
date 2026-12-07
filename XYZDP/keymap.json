@@ -1,9 +1,11 @@
 {
     "modules": [
         "zsa/oryx",
-        "zsa/defaults",
+        "zsa/navigator_trackball",
+        "zsa/navigator_trackpad",
         "zsa/automouse",
-        "zsa/navigator_trackpad"
+        "zsa/mousejiggler",
+        "zsa/defaults" 
     ],
     "config": {
         "tapping": {
@@ -33,6 +35,7 @@
         },
         "features": {
             "caps_word": true,
+            "deferred_exec": true,
             "extrakey": true,
             "mousekey": true,
             "nkro": true,
@@ -43,7 +46,6 @@
             "bootmagic": false,
             "command": false,
             "console": false,
-            "deferred_exec": false,
             "grave_esc": false,
             "key_override": false,
             "magic": false,

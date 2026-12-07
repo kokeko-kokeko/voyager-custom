@@ -19,7 +19,6 @@
 #include "core_ext/layer/virt_layer.h"
 #include "core_ext/rgb_matrix/fade_matrix.h"
 #include "core_ext/status_led/status_led.h"
-#include "core_ext/trackball/split_txn_trackball.h"
 
 // access to voyager system-side flag
 //extern keyboard_config_t keyboard_config;
@@ -48,11 +47,10 @@ void keyboard_post_init_user(void) {
   // core_ext
   keyboard_post_init_fade_matrix();
   keyboard_post_init_status_led();
-  keyboard_post_init_split_txn_trackball();
 }
 
 void matrix_scan_user(void) {
-  matrix_scan_split_txn_trackball();
+
 }
 
 bool process_detected_host_os_user(os_variant_t detected_os) {
@@ -76,7 +74,6 @@ layer_state_t layer_state_set_user(layer_state_t state) {
 
   // core_ext
   state = layer_state_set_fade_matrix(state);
-  state = layer_state_set_split_txn_trackball(state);
   
   return state;
 }
