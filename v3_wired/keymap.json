@@ -31,7 +31,7 @@
             "no_startup_check": false,
             "polling_interval": 1,
             "suspend_wakeup_delay": 0,
-            "wait_for_enumeration": true
+            "wait_for_enumeration": false
         },
         "features": {
             "caps_word": true,
