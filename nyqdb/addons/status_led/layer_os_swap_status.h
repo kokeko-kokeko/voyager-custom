@@ -1,0 +1,6 @@
+#pragma once
+
+void keyboard_post_init_layer_os_swap_status(void);
+layer_state_t layer_state_set_layer_os_swap_status(layer_state_t state);
+bool process_detected_host_os_layer_os_swap_status(os_variant_t detected_os);
+void housekeeping_task_layer_os_swap_status(void);
