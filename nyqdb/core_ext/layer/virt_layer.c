@@ -69,8 +69,8 @@ static const uint8_t v_to_p_tbl[VIRT_LAYER_COUNT] = {
     [VIRT_LAYER_LR_pinky_1] = PHYS_LAYER_UNALLOC,
     [VIRT_LAYER_LR_pinky_2] = PHYS_LAYER_UNALLOC,
 
-    [VIRT_LAYER_Firmware] = PHYS_LAYER_Firmware,
-    [VIRT_LAYER_Color_Palette] = PHYS_LAYER_Color_Palette 
+    [VIRT_LAYER_Color_Palette] = PHYS_LAYER_Color_Palette,
+    [VIRT_LAYER_Firmware] = PHYS_LAYER_Firmware
 };
 
 // tri layer combination table, all entry virt layer number
@@ -112,6 +112,9 @@ static const uint8_t tri_layer_tbl_v_v_v[][3] = {
     {VIRT_LAYER_LR_pinky_1, VIRT_LAYER_L_pinky_1, VIRT_LAYER_R_pinky_1},
     {VIRT_LAYER_LR_pinky_2, VIRT_LAYER_L_pinky_2, VIRT_LAYER_R_pinky_2},
 
+    // Color_Palette
+    {VIRT_LAYER_Color_Palette, VIRT_LAYER_L_thumb_2, VIRT_LAYER_L_thumb_3},
+
     // fwsys
     {VIRT_LAYER_Firmware, VIRT_LAYER_L_thumb_3, VIRT_LAYER_L_thumb_4}
 };
@@ -127,8 +130,6 @@ static bool state_cache_v[VIRT_LAYER_COUNT];
 static const bool p_has_other_source[PHYS_LAYER_COUNT] = {
     [PHYS_LAYER_Mouse_L] = true,
     [PHYS_LAYER_Mouse_R] = true,
-
-    [PHYS_LAYER_Color_Palette] = true
 };
 
 // phys ref count

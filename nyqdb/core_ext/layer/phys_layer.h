@@ -22,8 +22,8 @@ enum phys_layer_num {
   PHYS_LAYER_Print_Screen,
   PHYS_LAYER_Macro,
   
-  PHYS_LAYER_Firmware,
   PHYS_LAYER_Color_Palette,
+  PHYS_LAYER_Firmware,
   
   PHYS_LAYER_COUNT
 };
