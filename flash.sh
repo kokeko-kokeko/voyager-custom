@@ -27,6 +27,7 @@ $zypp --version || exit 1
 echo -e "\e[;32m---- flash .bin file ordered (Ctrl+c, abort) ----\e[m"
 
 declare previous=""
+declare first=true
 
 for current in "qmk_firmware/${basename}.bin" \
                "qmk_firmware/${basename}_last.bin" \
@@ -55,7 +56,14 @@ do
           continue
      else
           echo "flash ${current}"
-          read -p "push enter"
+
+          # confirm after 2nd run
+          if $first
+          then
+               first=false
+          else
+               read -p "blocking, next push enter"
+          fi
 
           # if zypp abort exit
           $zypp flash $(wslpath -w "${current}") || exit 0
