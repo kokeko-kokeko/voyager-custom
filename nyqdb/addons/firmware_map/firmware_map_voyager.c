@@ -251,7 +251,7 @@ bool rgb_matrix_indicators_firmware_map(void) {
   // exec halt module clear and write halt status, reach here
   
   //layer indication
-  rgb_matrix_set_color(24, f, f, 0);
+  rgb_matrix_set_color(23, f, f, 0);
   rgb_matrix_set_color(25, f, f, 0);
   //rgb_matrix_set_color(44, f, f, 0);
   //rgb_matrix_set_color(45, f, f, 0);
