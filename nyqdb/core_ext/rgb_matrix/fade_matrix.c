@@ -108,6 +108,8 @@ void fade_matrix_disable(void) {
 
 void keyboard_post_init_fade_matrix(void) {
   fade_matrix_enable();
+
+  fade_matrix_load_default();
 }
 
 bool pre_process_record_fade_matrix(uint16_t keycode, keyrecord_t *record) {
@@ -222,6 +224,7 @@ bool process_detected_host_os_fade_matrix(os_variant_t detected_os) {
       fade_matrix_load_powersave();
       break;
     case OS_UNSURE:
+      fade_matrix_load_default();
       break;
   }
   
