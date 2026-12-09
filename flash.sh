@@ -16,13 +16,13 @@ declare -r basename="${vendor}_${product}_${keymap}"
 echo -e "\e[;32m---- start! ----\e[m\a"
 date --utc '+%Y-%m-%dT%H:%M:%S'
 
-echo -e "\e[;32m---- search zsa zypp on Windows ----\e[m\a"
+echo -e "\e[;32m---- search zsa zapp on Windows ----\e[m\a"
 declare -r win_user=$(cmd.exe /q /c "echo %USERNAME%" 2>/dev/null | tr -d '\r')
 
 # fixed search path
-declare -r zypp="/mnt/c/Users/${win_user}/voyager/zapp.exe"
+declare -r zapp="/mnt/c/Users/${win_user}/voyager/zapp.exe"
 
-$zypp --version || exit 1
+$zapp --version || exit 1
 
 echo -e "\e[;32m---- flash .bin file ordered (Ctrl+c, abort) ----\e[m"
 
@@ -65,8 +65,8 @@ do
                read -p "blocking, next push enter"
           fi
 
-          # if zypp abort exit
-          $zypp flash $(wslpath -w "${current}") || exit 0
+          # if zapp abort exit
+          $zapp flash $(wslpath -w "${current}") || exit 0
           echo ""
 
           previous="${current}"
