@@ -114,11 +114,11 @@ layer_state_t layer_state_set_layer_os_swap_status(layer_state_t state) {
       status_led(0b1100, led_pattern_on);
       status_led(0b0011, led_pattern_off);
       break;
-    case VIRT_LAYER_Firmware:
+    case VIRT_LAYER_Color_Palette:
       status_led(0b1110, led_pattern_on);
       status_led(0b0001, led_pattern_off);
       break;
-    case VIRT_LAYER_Color_Palette:
+    case VIRT_LAYER_Firmware:
       status_led(0b1111, led_pattern_on);
       break;
     

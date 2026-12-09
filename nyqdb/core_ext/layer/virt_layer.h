@@ -63,8 +63,8 @@ enum virt_layer_num {
   VIRT_LAYER_LR_pinky_1,
   VIRT_LAYER_LR_pinky_2,
 
-  VIRT_LAYER_Firmware,
   VIRT_LAYER_Color_Palette,
+  VIRT_LAYER_Firmware,
   
   VIRT_LAYER_COUNT  
 };
