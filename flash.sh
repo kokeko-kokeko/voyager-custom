@@ -55,6 +55,7 @@ do
           continue
      else
           echo "flash ${current}"
+          read -p "push enter"
 
           # if zypp abort exit
           $zypp flash $(wslpath -w "${current}") || exit 0
