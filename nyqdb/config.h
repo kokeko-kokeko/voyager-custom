@@ -14,6 +14,11 @@
 #undef SERIAL_NUMBER
 #define SERIAL_NUMBER "nyqdb/GH_addtional_mod"
 
+#undef ZSA_SLEEP_TIMEOUT_MS
+#define ZSA_SLEEP_TIMEOUT_MS 180000
+#undef ZSA_HIBERNATE_TIMEOUT_MS
+#define ZSA_HIBERNATE_TIMEOUT_MS 1800000
+
 // custom debounce logic
 // history-based time domain bit-and/or debounce logic
 // HIST_AND_DEBOUNCE -> rise (press) margin
