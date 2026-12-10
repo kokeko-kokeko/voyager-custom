@@ -66,9 +66,11 @@ enum key_position {
   POSITION_Compose = 46,
   POSITION_Kana = 20,
 
-  POSITION_OS = 22,
-  
-  POSITION_Color_Palette = 51
+  POSITION_BT_Left = 22,
+  POSITION_BT_Right = 51,
+
+  POSITION_PW_off_Left = 21,
+  POSITION_PW_off_Right = 50
 };
 
 bool firmware_map_main_keyrecord(const keyrecord_t * const record) {
@@ -256,7 +258,11 @@ bool rgb_matrix_indicators_firmware_map(void) {
   //rgb_matrix_set_color(44, f, f, 0);
   //rgb_matrix_set_color(45, f, f, 0);
   
-  rgb_matrix_set_color(POSITION_Color_Palette, 0, q, 0);
+  rgb_matrix_set_color(POSITION_BT_Left, 0, 0, q);
+  rgb_matrix_set_color(POSITION_BT_Right, 0, 0, q);
+
+  rgb_matrix_set_color(POSITION_PW_off_Left, f, 0, 0);
+  rgb_matrix_set_color(POSITION_PW_off_Right, f, 0, 0);
   
   //ANSI/JIS
   if (virt_layer_state_is(VIRT_LAYER_FB_JIS)) {
@@ -358,34 +364,6 @@ bool rgb_matrix_indicators_firmware_map(void) {
     rgb_matrix_set_color(POSITION_Nav_ball_Base_Turbo, f, f, 0);
   }
 
-  //OS detect
-  RGB rgb_os = {0, 0, 0};
-  switch (detected_host_os()) {
-    case OS_WINDOWS:
-      rgb_os.b = f;
-      break;
-    case OS_LINUX:
-      rgb_os.g = f;
-      break;
-    case OS_MACOS:
-      rgb_os.r = f;
-      break;
-    case OS_IOS:
-      rgb_os.r = f;
-      rgb_os.g = h;
-      break;    
-    case OS_UNSURE:
-      rgb_os.r = f;
-      rgb_os.g = f;
-      break;
-    default:
-      rgb_os.r = f;
-      rgb_os.g = f;
-      rgb_os.b = f;
-      break;
-  }
-  rgb_matrix_set_color(POSITION_OS, rgb_os.r, rgb_os.g, rgb_os.b);
-  
   //reset clear
   rgb_matrix_set_color(POSITION_RST, f, 0, 0);
   rgb_matrix_set_color(POSITION_SW_RST, f, h, 0);
