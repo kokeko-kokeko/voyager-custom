@@ -62,7 +62,7 @@ do
           then
                first=false
           else
-               read -p "blocking, next push enter"
+               read -p "blocking, next push enter" || exit 0
           fi
 
           # if zapp abort exit
