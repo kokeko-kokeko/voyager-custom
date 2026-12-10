@@ -50,7 +50,8 @@ void fade_matrix_load_default(void) {
   fade_matrix_target.hsv.s = 128;
   fade_matrix_target.hsv.v = 103;
   fade_matrix_target.speed = 50;
-  fade_matrix_target.mode = RGB_MATRIX_FLOWER_BLOOMING;
+  //fade_matrix_target.mode = RGB_MATRIX_FLOWER_BLOOMING;
+  fade_matrix_target.mode = RGB_MATRIX_SOLID_COLOR;
   
   fade_matrix_off_delay = 600011; // 10 min
 }
