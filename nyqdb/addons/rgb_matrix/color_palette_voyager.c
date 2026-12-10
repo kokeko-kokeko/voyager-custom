@@ -369,12 +369,11 @@ bool rgb_matrix_indicators_color_palette(void) {
   hsv.s = 255;
 
   RGB rgb = hsv_to_rgb(hsv);
-  rgb_matrix_set_color(24, rgb.r, rgb.g, rgb.b);
+  rgb_matrix_set_color(24, 0, hsv.v, 0);
+  rgb_matrix_set_color(25, 0, hsv.v, 0);
 
-  rgb_matrix_set_color(25, 0, 0, 0);
   rgb_matrix_set_color(50, 0, 0, 0);
-  
-  rgb_matrix_set_color(51, 0, hsv.v, 0);
+  rgb_matrix_set_color(51, rgb.r, rgb.g, rgb.b);
 
   // if run display terminate here
   return false;
