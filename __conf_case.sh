@@ -15,12 +15,6 @@ case "${1}" in
           declare -r product="voyager"
           declare -r keymap="v3_wired"
           ;;
-     "legacy_v2" | "legacy-v2" | "v2_wired" | "v2-wired")     # no v2 flag
-          # the layout that I do it. V2
-          declare -r vendor="zsa"
-          declare -r product="voyager"
-          declare -r keymap="v2"
-          ;;
 
      "wlvr" | "vrwl" | "wireless_voyager_reference" | "wireless-voyager-reference")
           # WireLess Voyager Reference
@@ -28,12 +22,6 @@ case "${1}" in
           declare -r vendor="zsa"
           declare -r product="wireless_voyager"
           declare -r keymap="wireless_voyager_reference"
-          ;;
-     "vr" | "voyager_reference" | "voyager-reference")
-          # Voyager Reference
-          declare -r vendor="zsa"
-          declare -r product="voyager"
-          declare -r keymap="voyager_reference"
           ;;
      *)
           # no hit error exit
