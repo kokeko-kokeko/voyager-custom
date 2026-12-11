@@ -11,7 +11,7 @@ enum phys_layer_num {
   PHYS_LAYER_Mouse_R,
 
   PHYS_LAYER_Number,
-  PHYS_LAYER_Fucction,
+  PHYS_LAYER_Function,
   PHYS_LAYER_Cursor,
   
   PHYS_LAYER_QWERTY_Shortcut,

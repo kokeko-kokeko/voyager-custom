@@ -31,7 +31,7 @@ static const uint8_t v_to_p_tbl[VIRT_LAYER_COUNT] = {
     [VIRT_LAYER_Mouse_R] = PHYS_LAYER_Mouse_R,
 
     [VIRT_LAYER_L_thumb_1] = PHYS_LAYER_Number,
-    [VIRT_LAYER_L_thumb_2] = PHYS_LAYER_Fucction,
+    [VIRT_LAYER_L_thumb_2] = PHYS_LAYER_Function,
     [VIRT_LAYER_L_thumb_3] = PHYS_LAYER_UNALLOC,
     [VIRT_LAYER_L_thumb_4] = PHYS_LAYER_UNALLOC,
 
