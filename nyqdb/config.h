@@ -27,7 +27,7 @@
 #define HISTORY_AND_DEBOUNCE 3  // quick
 #define HISTORY_OR_DEBOUNCE 8   // more stable +5
 
-#define AUTOMOUSE_LAYER 2   // must for check
+#define AUTOMOUSE_LAYER         // must for check, only def
 #define AUTOMOUSE_LAYER_TRACKBALL 2
 #define AUTOMOUSE_LAYER_TRACKPAD 1
 
