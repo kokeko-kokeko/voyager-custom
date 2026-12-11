@@ -63,7 +63,7 @@ static const uint8_t v_to_p_tbl[VIRT_LAYER_COUNT] = {
 
     [VIRT_LAYER_LR_thumb_1] = PHYS_LAYER_Macro,
     [VIRT_LAYER_LR_thumb_2] = PHYS_LAYER_UNALLOC,
-    //[VIRT_LAYER_LR_thumb_3] = PHYS_LAYER_UNALLOC,
+    [VIRT_LAYER_LR_thumb_3] = PHYS_LAYER_UNALLOC,
     [VIRT_LAYER_LR_thumb_4] = PHYS_LAYER_UNALLOC,
 
     [VIRT_LAYER_LR_pinky_1] = PHYS_LAYER_UNALLOC,
