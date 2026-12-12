@@ -11,9 +11,11 @@ enum custom_keycodes {
 
 
 // compat to wired, override wireless relation key
-#if defined(KEYBOARD_zsa_voyager)
-#    define BT_MENU KC_NO
-#    define ZSA_SHP MT(MOD_LSFT | MOD_LCTL, KC_H)
+#ifdef COMMUNITY_MODULE_WIRELESS_ENABLE
+
+#else
+# define BT_MENU KC_NO
+# define ZSA_SHP MT(MOD_LSFT | MOD_LCTL, KC_H)
 #endif
 
 const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
