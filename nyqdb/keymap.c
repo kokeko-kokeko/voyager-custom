@@ -9,11 +9,8 @@ enum custom_keycodes {
   RGB_SLD = ZSA_SAFE_RANGE,
 };
 
-
 // compat to wired, override wireless relation key
-#ifdef COMMUNITY_MODULE_WIRELESS_ENABLE
-
-#else
+#ifndef COMMUNITY_MODULE_WIRELESS_ENABLE
 # define BT_MENU KC_NO
 # define ZSA_SHP MT(MOD_LSFT | MOD_LCTL, KC_H)
 #endif
