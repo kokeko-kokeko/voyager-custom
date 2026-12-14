@@ -46,9 +46,9 @@ uint16_t get_tapping_term(uint16_t keycode, keyrecord_t *record) {
   //if (pos == 5) return 1249;
   //if (pos == 26) return 1249;
 
-  // powersave safety
-  if (virt_layer_state_is(VIRT_LAYER_Battery_Status_L)) return 1249;
-  if (virt_layer_state_is(VIRT_LAYER_Battery_Status_R)) return 1249;
+  // powersave safety margin
+  if (virt_layer_state_is(VIRT_LAYER_Battery_Status_L)) return 997;
+  if (virt_layer_state_is(VIRT_LAYER_Battery_Status_R)) return 997;
 
   return TAPPING_TERM;
 }
