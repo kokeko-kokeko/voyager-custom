@@ -58,17 +58,6 @@ void matrix_scan_user(void) {
 
 }
 
-bool process_detected_host_os_user(os_variant_t detected_os) {
-  // addons
-  if (process_detected_host_os_layer_os_swap_status(detected_os) == false) return false;
-  
-  // core_ext
-  if (process_detected_host_os_flexible_behavior_os_locale(detected_os) == false) return false;
-  if (process_detected_host_os_fade_matrix(detected_os) == false) return false;
-  
-  return true;
-}
-
 layer_state_t layer_state_set_user(layer_state_t state) {
   // update tri layer on virt first
   state = layer_state_set_virt_layer(state);
