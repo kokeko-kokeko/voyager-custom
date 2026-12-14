@@ -494,32 +494,6 @@ static flexible_behavior_t task_view_from_tap_kc(const uint16_t tap_keycode) {
 }
 
 // public function
-bool process_detected_host_os_flexible_behavior_os_locale(os_variant_t detected_os) {
-  switch (detected_os) {
-    case OS_MACOS:
-      virt_layer_on(VIRT_LAYER_FB_JIS);
-      virt_layer_on(VIRT_LAYER_FB_Mac);
-      break;
-    case OS_IOS:
-      virt_layer_off(VIRT_LAYER_FB_JIS);
-      virt_layer_on(VIRT_LAYER_FB_Mac);
-      break;
-    case OS_WINDOWS:
-      virt_layer_on(VIRT_LAYER_FB_JIS);
-      virt_layer_off(VIRT_LAYER_FB_Mac);
-      //test
-      //flexible_behavior_error_flag = true;
-      break;
-    case OS_LINUX:
-      virt_layer_off(VIRT_LAYER_FB_JIS);
-      virt_layer_off(VIRT_LAYER_FB_Mac);
-      break;
-    case OS_UNSURE:
-      break;
-  }
-  
-  return true;
-}
 
 //                                                                            | tap                                                                                                | hold                                                                                                   | target   | shift
 //                                                                            | eager                       | pos                   | defer                 | shift                | eager                       | pos                   | defer                       | shift                |          |

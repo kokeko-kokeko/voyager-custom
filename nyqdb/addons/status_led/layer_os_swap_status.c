@@ -13,7 +13,6 @@
 static fast_timer_t status_update_trigger;
 
 static bool status_update_flag;
-static bool os_detect_flag;
 
 static bool swap_hands_flag;
 
@@ -21,7 +20,6 @@ void keyboard_post_init_layer_os_swap_status(void) {
   status_update_trigger = timer_read_fast() + 10007;
 
   status_update_flag = false;
-  os_detect_flag = false;
   
   swap_hands_flag = false;
 }
@@ -142,14 +140,6 @@ layer_state_t layer_state_set_layer_os_swap_status(layer_state_t state) {
   return state;
 }
 
-bool process_detected_host_os_layer_os_swap_status(os_variant_t detected_os) {
-  // set flag
-  status_update_trigger = timer_read_fast() + 1;
-  os_detect_flag = true;
-   
-  return true;
-}
-
 void housekeeping_task_layer_os_swap_status(void) {
   const fast_timer_t now = timer_read_fast();
 
@@ -167,47 +157,11 @@ void housekeeping_task_layer_os_swap_status(void) {
   // dasable, reset for event happen
   status_update_trigger += (UINT32_MAX / 2) - 1;
 
-  if (os_detect_flag) {
-    // reset flag
-    os_detect_flag = false;
-
-    // posh off to base
-    status_led(0b1111, led_pattern_off);
-    
-    switch (detected_host_os()) {
-      case OS_MACOS:
-        status_led(0b1000, led_pattern_oneshot);
-
-        break;
-      case OS_IOS:
-        status_led(0b0100, led_pattern_oneshot);
-
-        break;
-      case OS_WINDOWS:
-        status_led(0b0010, led_pattern_oneshot);
-
-        break;
-      case OS_LINUX:
-        status_led(0b0001, led_pattern_oneshot);
-
-        break;
-      case OS_UNSURE:
-        status_led(0b1111, led_pattern_oneshot);
-        status_led(0b1111, led_pattern_oneshot);
-        status_led(0b1111, led_pattern_oneshot);
-
-        // exit here no boot animation
-        return;
-    }
-
     // common boot-up animation
-    status_led(0b1000, led_pattern_boot0);
-    status_led(0b0010, led_pattern_boot1);
-    status_led(0b0100, led_pattern_boot2);
-    status_led(0b0001, led_pattern_boot3);
-
-    return;
-  }
+    //status_led(0b1000, led_pattern_boot0);
+    //status_led(0b0010, led_pattern_boot1);
+    //status_led(0b0100, led_pattern_boot2);
+    //status_led(0b0001, led_pattern_boot3);
   
   if (status_update_flag) {
     // reset flag

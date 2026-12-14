@@ -43,7 +43,6 @@
 #define TKSW(kc) MT(MOD_TKSW, kc)
 #define PFON(kc) MT(MOD_PFON, kc)
 
-bool process_detected_host_os_flexible_behavior_os_locale(os_variant_t detected_os);
 bool process_record_flexible_behavior_os_locale(uint16_t keycode, keyrecord_t *record);
 
 // flexible tap hold behavior

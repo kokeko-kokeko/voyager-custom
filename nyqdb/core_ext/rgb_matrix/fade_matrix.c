@@ -211,30 +211,6 @@ bool process_record_fade_matrix(uint16_t keycode, keyrecord_t *record) {
   return true;
 }
 
-bool process_detected_host_os_fade_matrix(os_variant_t detected_os) {
-  switch (detected_os) {
-    case OS_MACOS:
-      fade_matrix_load_default();
-      break;
-    case OS_IOS:
-      fade_matrix_load_powersave();
-      break;
-    case OS_WINDOWS:
-      fade_matrix_load_default();
-      break;
-    case OS_LINUX:
-      fade_matrix_load_powersave();
-      break;
-    case OS_UNSURE:
-      fade_matrix_load_default();
-      break;
-  }
-  
-  activate_fade_matrix();
-  
-  return true;
-}
-
 report_mouse_t pointing_device_task_fade_matrix(report_mouse_t mouse_report) {
   // move detect
   bool move_or = false;

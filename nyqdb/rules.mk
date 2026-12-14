@@ -8,8 +8,6 @@ SPACE_CADET_ENABLE = no
 #PRECISION_TRACKPAD_ENABLE = yes
 #PRECISION_TRACKPAD_DRIVER = navigator_trackpad
 
-OS_DETECTION_ENABLE = yes
-
 SRC += addons/exec_halt/exec_halt_voyager.c
 SRC += addons/firmware_map/firmware_map_voyager.c
 SRC += addons/layer/layer_bluetooth_menu.c
