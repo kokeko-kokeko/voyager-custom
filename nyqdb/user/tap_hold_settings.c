@@ -42,8 +42,8 @@ uint16_t get_tapping_term(uint16_t keycode, keyrecord_t *record) {
   uint8_t pos = get_pos_from_keyrecord(record);
 
   // battery & powersave
-  if (pos == 5) return 1999;
-  if (pos == 26) return 1999;
+  if (pos == 5) return 1249;
+  if (pos == 26) return 1249;
 
   return TAPPING_TERM;
 }
