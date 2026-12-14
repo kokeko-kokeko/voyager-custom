@@ -40,6 +40,9 @@ enum virt_layer_num {
   VIRT_LAYER_R_pinky_1,
   VIRT_LAYER_R_pinky_2,
 
+  VIRT_LAYER_Battery_Status_L,
+  VIRT_LAYER_Battery_Status_R,
+
   VIRT_LAYER_Mouse_Upper_L,
   VIRT_LAYER_Mouse_Upper_R, 
 
@@ -65,6 +68,8 @@ enum virt_layer_num {
 
   VIRT_LAYER_Color_Palette,
   VIRT_LAYER_Firmware,
+  VIRT_LAYER_Bluetooth_Menu,
+  VIRT_LAYER_Poweroff,
   
   VIRT_LAYER_COUNT  
 };

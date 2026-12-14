@@ -162,14 +162,14 @@ flexible_behavior_t home_row_mods_from_pos(const uint8_t pos) {
     case  2: return (flexible_behavior_t){FB_MODS, MOD_BIT_LGUI | MOD_BIT_LALT | MOD_BIT_LSHIFT, 0};
     case  3: return (flexible_behavior_t){FB_MODS, MOD_BIT_LGUI | MOD_BIT_LSHIFT, 0};
     case  4: return (flexible_behavior_t){FB_MODS, MOD_BIT_LALT | MOD_BIT_LSHIFT, 0};
-    case  5: return (flexible_behavior_t){FB_MODS, MOD_BIT_LGUI | MOD_BIT_LALT | MOD_BIT_LCTRL, 0};
+    case  5: return (flexible_behavior_t){FB_LAYER, VIRT_LAYER_Battery_Status_L, 0};
 
     case 31: return (flexible_behavior_t){FB_SWAP_HANDS, 0, 0};
     case 30: return (flexible_behavior_t){FB_MODS, MOD_BIT_RALT | MOD_BIT_RSHIFT | MOD_BIT_RCTRL, 0};
     case 29: return (flexible_behavior_t){FB_MODS, MOD_BIT_RGUI | MOD_BIT_RALT | MOD_BIT_RSHIFT, 0};
     case 28: return (flexible_behavior_t){FB_MODS, MOD_BIT_RGUI | MOD_BIT_RSHIFT, 0};
     case 27: return (flexible_behavior_t){FB_MODS, MOD_BIT_RALT | MOD_BIT_RSHIFT, 0};
-    case 26: return (flexible_behavior_t){FB_MODS, MOD_BIT_RGUI | MOD_BIT_RALT | MOD_BIT_RCTRL, 0};
+    case 26: return (flexible_behavior_t){FB_LAYER, VIRT_LAYER_Battery_Status_R, 0};
 
     // -- R2 --
     case  6: return (flexible_behavior_t){FB_LAYER, VIRT_LAYER_L_pinky_2, 0};
