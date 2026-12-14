@@ -10,6 +10,7 @@
 #include "addons/firmware_map/firmware_map.h"
 #include "addons/layer/layer_bluetooth_menu.h"
 #include "addons/layer/layer_caps_word.h"
+#include "addons/layer/layer_poweroff.h"
 #include "addons/rgb_matrix/color_palette.h"
 #include "addons/rgb_matrix/layer_mod_overlay.h"
 #include "addons/rgb_matrix/mouse_button_indicator.h"
@@ -44,6 +45,7 @@ void keyboard_post_init_user(void) {
   keyboard_post_init_exec_halt();
   keyboard_post_init_layer_bluetooth_menu();
   keyboard_post_init_layer_caps_word();
+  keyboard_post_init_layer_poweroff();
   keyboard_post_init_pos_press_overlay();
   keyboard_post_init_layer_os_swap_status();
 
@@ -75,6 +77,7 @@ layer_state_t layer_state_set_user(layer_state_t state) {
   state = layer_state_set_exec_halt(state);
   state = layer_state_set_layer_bluetooth_menu(state);
   state = layer_state_set_layer_caps_word(state);
+  state = layer_state_set_layer_poweroff(state);
   state = layer_state_set_color_palette(state);
   state = layer_state_set_layer_os_swap_status(state);
 
