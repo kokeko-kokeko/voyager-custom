@@ -46,6 +46,9 @@ static const uint8_t v_to_p_tbl[VIRT_LAYER_COUNT] = {
     [VIRT_LAYER_R_pinky_1] = PHYS_LAYER_UNALLOC,
     [VIRT_LAYER_R_pinky_2] = PHYS_LAYER_QWERTY_Shortcut,
 
+    [VIRT_LAYER_Battery_Status_L] = PHYS_LAYER_UNALLOC,
+    [VIRT_LAYER_Battery_Status_R] = PHYS_LAYER_UNALLOC,
+
     [VIRT_LAYER_Mouse_Upper_L] = PHYS_LAYER_Mouse_Upper_L,
     [VIRT_LAYER_Mouse_Upper_R] = PHYS_LAYER_Mouse_Upper_R, 
 
@@ -70,7 +73,9 @@ static const uint8_t v_to_p_tbl[VIRT_LAYER_COUNT] = {
     [VIRT_LAYER_LR_pinky_2] = PHYS_LAYER_UNALLOC,
 
     [VIRT_LAYER_Color_Palette] = PHYS_LAYER_Color_Palette,
-    [VIRT_LAYER_Firmware] = PHYS_LAYER_Firmware
+    [VIRT_LAYER_Firmware] = PHYS_LAYER_Firmware,
+    [VIRT_LAYER_Bluetooth_Menu] = PHYS_LAYER_UNALLOC,
+    [VIRT_LAYER_Poweroff] = PHYS_LAYER_UNALLOC
 };
 
 // tri layer combination table, all entry virt layer number
@@ -116,7 +121,13 @@ static const uint8_t tri_layer_tbl_v_v_v[][3] = {
     {VIRT_LAYER_Color_Palette, VIRT_LAYER_L_thumb_2, VIRT_LAYER_L_thumb_3},
 
     // fwsys
-    {VIRT_LAYER_Firmware, VIRT_LAYER_L_thumb_3, VIRT_LAYER_L_thumb_4}
+    {VIRT_LAYER_Firmware, VIRT_LAYER_L_thumb_3, VIRT_LAYER_L_thumb_4},
+
+    // bluetooth
+    {VIRT_LAYER_Bluetooth_Menu, VIRT_LAYER_R_thumb_3, VIRT_LAYER_R_thumb_4},
+
+    // poweroff
+    {VIRT_LAYER_Poweroff, VIRT_LAYER_Battery_Status_L, VIRT_LAYER_Battery_Status_R}
 };
 
 #define TRI_LAYER_COUNT (sizeof(tri_layer_tbl_v_v_v) / sizeof(tri_layer_tbl_v_v_v[0]))
