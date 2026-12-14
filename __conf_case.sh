@@ -25,8 +25,11 @@ case "${1}" in
           ;;
      *)
           # no hit error exit
-          echo "no hit spec arg, exit, see __conf_case.sh"
+          echo "no hit spec arg, fallback default, v3 wireless"
           echo ""
-          exit 1
+          declare -r vendor="zsa"
+          declare -r product="wireless_voyager"
+          declare -r keymap="v3_wireless"
+          #exit 1
           ;;
 esac
