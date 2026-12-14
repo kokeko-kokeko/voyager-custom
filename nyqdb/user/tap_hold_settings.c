@@ -15,7 +15,8 @@
 #endif
 
 #include "core_ext/flexible_behavior/flexible_behavior_os_locale.h"
-#include "core_ext/pos/get_pos_from_keyrecord.h"
+#include "core_ext/layer/virt_layer.h"
+//#include "core_ext/pos/get_pos_from_keyrecord.h"
 
 // per-key tapping parameter setting
 uint16_t get_tapping_term(uint16_t keycode, keyrecord_t *record) {
@@ -39,11 +40,15 @@ uint16_t get_tapping_term(uint16_t keycode, keyrecord_t *record) {
   if (keycode == MCFW(KC_H)) return 997;
 
   // pos base
-  uint8_t pos = get_pos_from_keyrecord(record);
+  //uint8_t pos = get_pos_from_keyrecord(record);
 
   // battery & powersave
-  if (pos == 5) return 1249;
-  if (pos == 26) return 1249;
+  //if (pos == 5) return 1249;
+  //if (pos == 26) return 1249;
+
+  // powersave safety
+  if (virt_layer_state_is(VIRT_LAYER_Battery_Status_L)) return 1249;
+  if (virt_layer_state_is(VIRT_LAYER_Battery_Status_R)) return 1249;
 
   return TAPPING_TERM;
 }
