@@ -15,6 +15,7 @@
 #endif
 
 #include "core_ext/flexible_behavior/flexible_behavior_os_locale.h"
+#include "core_ext/pos/get_pos_from_keyrecord.h"
 
 // per-key tapping parameter setting
 uint16_t get_tapping_term(uint16_t keycode, keyrecord_t *record) {
@@ -36,6 +37,13 @@ uint16_t get_tapping_term(uint16_t keycode, keyrecord_t *record) {
 
   // Halt (more margin)
   if (keycode == MCFW(KC_H)) return 997;
+
+  // pos base
+  uint8_t pos = get_pos_from_keyrecord(record);
+
+  // battery & powersave
+  if (pos == 5) return 1999;
+  if (pos == 26) return 1999;
 
   return TAPPING_TERM;
 }
