@@ -45,6 +45,9 @@ uint16_t get_tapping_term(uint16_t keycode, keyrecord_t *record) {
   // battery & powersave
   //if (pos == 5) return 1249;
   //if (pos == 26) return 1249;
+  
+  // color palatte
+  //if (get_highest_virt_layer_cached() == VIRT_LAYER_Color_Palette) return 0;
 
   // powersave safety margin
   if (virt_layer_state_is(VIRT_LAYER_Battery_Status_L)) return 997;

@@ -134,6 +134,7 @@ static const uint8_t tri_layer_tbl_v_v_v[][3] = {
 
 // virt layer number state cache, update on layer_state_set_
 static bool state_cache_v[VIRT_LAYER_COUNT];
+static uint8_t highest_cache_v;
 
 // phy layer has other source, check on layer
 // ex, automouse on/off
@@ -150,6 +151,8 @@ void keyboard_post_init_virt_layer(void) {
     for (uint8_t v = 0; v < VIRT_LAYER_COUNT; v++) {
         state_cache_v[v] = false;
     }
+
+    highest_cache_v = 0;
     
     // base layer set fix 1
     p_ref_count[0] = 1;
@@ -180,6 +183,11 @@ bool virt_layer_state_cmp(layer_state_t state, const uint8_t virt_layer) {
     // layer_state_set_ inside update cache value from phys state
     state_cache_v[virt_layer] = layer_state_cmp(state, phys_layer);
     return state_cache_v[virt_layer];
+}
+
+uint8_t get_highest_virt_layer_cached(void){
+    // layer_state_set_ outside use cached value
+    return highest_cache_v;
 }
 
 uint8_t get_highest_virt_layer(const layer_state_t state) {
@@ -266,6 +274,9 @@ layer_state_t layer_state_set_virt_layer(layer_state_t state) {
             p_ref_count[phys_layer] = 0;
         }
     }
+
+    // update highest cache
+    highest_cache_v = get_highest_virt_layer(state);
 
     // phys ref count to qmk side bitmask
     for (uint8_t p = 0; p < PHYS_LAYER_COUNT; p++) {

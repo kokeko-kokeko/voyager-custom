@@ -80,6 +80,7 @@ void keyboard_post_init_virt_layer(void);
 bool virt_layer_state_is(const uint8_t virt_layer);
 bool virt_layer_state_cmp(layer_state_t state, const uint8_t virt_layer);
 
+uint8_t get_highest_virt_layer_cached(void);
 uint8_t get_highest_virt_layer(layer_state_t state);
 
 void virt_layer_on(const uint8_t virt_layer);
