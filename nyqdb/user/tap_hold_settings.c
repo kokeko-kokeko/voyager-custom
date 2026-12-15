@@ -50,8 +50,8 @@ uint16_t get_tapping_term(uint16_t keycode, keyrecord_t *record) {
   //if (get_highest_virt_layer_cached() == VIRT_LAYER_Color_Palette) return 0;
 
   // powersave safety margin
-  if (virt_layer_state_is(VIRT_LAYER_Battery_Status_L)) return 997;
-  if (virt_layer_state_is(VIRT_LAYER_Battery_Status_R)) return 997;
+  if (virt_layer_state_is(VIRT_LAYER_Battery_Status_L)) return 1999;
+  if (virt_layer_state_is(VIRT_LAYER_Battery_Status_R)) return 1999;
 
   return TAPPING_TERM;
 }
