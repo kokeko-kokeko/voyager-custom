@@ -18,9 +18,6 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Display Config
-        run: echo keymap ${{ github.event.inputs.layout_id }}
-
       - name: Checkout Repository
         uses: actions/checkout@v5
         with:
