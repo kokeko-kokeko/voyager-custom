@@ -1,6 +1,6 @@
 name: Fetch merge oryx
 
-run-name: "Fetch merge oryx : ${{ github.event.inputs.layout_id }}"
+run-name: "Fetch merge oryx : ${{ github.event.inputs.alias_name || 'no alias' }} (${{ github.event.inputs.layout_id }})"
 
 on:
   workflow_dispatch:
@@ -9,6 +9,11 @@ on:
         description: "Layout id available in URL https://configure.zsa.io/voyager/layouts/[ID_IS_HERE]/latest"
         required: true
         default: "nyqdb"
+      alias_name:
+        description: "Alias ​​name for identification layout"
+        required: false
+        type: string
+        default: ""
 
 permissions:
   contents: write
