@@ -1,6 +1,6 @@
 name: Fetch merge oryx
 
-run-name: "Fetch merge oryx : ${{ github.event.inputs.alias_name || 'no alias' }} (${{ github.event.inputs.layout_id }})"
+run-name: "Fetch merge oryx : ${{ github.event.inputs.alias_name }} (${{ github.event.inputs.layout_id }})"
 
 on:
   workflow_dispatch:
