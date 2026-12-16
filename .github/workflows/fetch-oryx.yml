@@ -1,6 +1,6 @@
 name: Fetch oryx
 
-run-name: "Fetch oryx : ${{ github.event.inputs.layout_id }} on ${{ github.event.inputs.layout_geometry }}"
+run-name: "Fetch oryx : ${{ github.event.inputs.layout_id }}"
 
 on:
   workflow_dispatch:
@@ -9,23 +9,6 @@ on:
         description: "Layout id available in URL https://configure.zsa.io/voyager/layouts/[ID_IS_HERE]/latest"
         required: true
         default: "nyqdb"
-      layout_geometry:
-        description: "Keyboard type"
-        type: choice
-        options:
-          - voyager
-          - wireless_voyager
-          - moonlander/reva
-          - moonlander/revb
-          - ergodox_ez
-          - ergodox_ez/m32u4/glow
-          - ergodox_ez/m32u4/shine
-          - ergodox_ez/stm32
-          - ergodox_ez/stm32/glow
-          - ergodox_ez/stm32/shine
-          - planck_ez
-          - planck_ez/glow
-        default: wireless_voyager
 
 permissions:
   contents: write
@@ -36,7 +19,7 @@ jobs:
 
     steps:
       - name: Display Config
-        run: echo keymap ${{ github.event.inputs.layout_id }} on ${{ github.event.inputs.layout_geometry }} keyboard 
+        run: echo keymap ${{ github.event.inputs.layout_id }}
 
       - name: Checkout Repository
         uses: actions/checkout@v5
@@ -49,7 +32,7 @@ jobs:
       - name: Download layout source
         id: download-layout-source
         run: |
-          response=$(curl --location 'https://oryx.zsa.io/graphql' --header 'Content-Type: application/json' --data '{"query":"query getLayout($hashId: String!, $revisionId: String!, $geometry: String) {layout(hashId: $hashId, geometry: $geometry, revisionId: $revisionId) {  revision { hashId, qmkVersion, title }}}","variables":{"hashId":"${{ github.event.inputs.layout_id }}","geometry":"${{ github.event.inputs.layout_geometry }}","revisionId":"latest"}}' | jq '.data.layout.revision | [.hashId, .qmkVersion, .title]')
+          response=$(curl --location 'https://oryx.zsa.io/graphql' --header 'Content-Type: application/json' --data '{"query":"query getLayout($hashId: String!, $revisionId: String!) {layout(hashId: $hashId, revisionId: $revisionId) {  revision { hashId, qmkVersion, title }}}","variables":{"hashId":"${{ github.event.inputs.layout_id }}","revisionId":"latest"}}' | jq '.data.layout.revision | [.hashId, .qmkVersion, .title]')
           hash_id=$(echo "${response}" | jq -r '.[0]')
           firmware_version=$(printf "%.0f" $(echo "${response}" | jq -r '.[1]'))
           change_description=$(echo "${response}" | jq -r '.[2]')
