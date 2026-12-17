@@ -62,7 +62,14 @@ do
           then
                first=false
           else
-               read -p "blocking, next push enter" || exit 0
+               echo -e "\r(1/3) blocking, press any key"
+               read -n 1 || exit 0
+
+               echo -e "\r(2/3) blocking, press any key"
+               read -n 1 || exit 0
+
+               echo -e "\r(3/3) blocking, press any key"
+               read -n 1 || exit 0
           fi
 
           # if zapp abort exit
