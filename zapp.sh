@@ -17,9 +17,14 @@ declare -r zapp="/mnt/c/Users/${win_user}/voyager/zapp.exe"
 echo $zapp
 
 $zapp --version || exit 1
-$zapp upgrade
-$zapp --version
-$zapp devices
+
+if [ "$#" -eq 0 ]
+then
+    $zapp devices
+else
+    #echo "$#"
+    $zapp "$@"
+fi
 
 echo -e "\e[;32m---- done! ----\e[m\a"
 date --utc '+%Y-%m-%dT%H:%M:%S'
