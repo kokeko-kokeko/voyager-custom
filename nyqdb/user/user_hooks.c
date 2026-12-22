@@ -6,7 +6,6 @@
 #endif
 
 // module impl
-#include "addons/exec_halt/exec_halt.h"
 #include "addons/firmware_map/firmware_map.h"
 #include "addons/layer/layer_bluetooth_menu.h"
 #include "addons/layer/layer_caps_word.h"
@@ -42,7 +41,6 @@ void keyboard_post_init_user(void) {
   keyboard_post_init_virt_layer();
 
   // addons
-  keyboard_post_init_exec_halt();
   keyboard_post_init_layer_bluetooth_menu();
   keyboard_post_init_layer_caps_word();
   keyboard_post_init_layer_poweroff();
@@ -63,7 +61,6 @@ layer_state_t layer_state_set_user(layer_state_t state) {
   state = layer_state_set_virt_layer(state);
 
   // addons
-  state = layer_state_set_exec_halt(state);
   state = layer_state_set_layer_bluetooth_menu(state);
   state = layer_state_set_layer_caps_word(state);
   state = layer_state_set_layer_poweroff(state);
@@ -85,7 +82,6 @@ bool rgb_matrix_indicators_user(void) {
   
   // manual ordering (high layer on first, overlay last)
   if (rgb_matrix_indicators_color_palette() == false) return false;
-  if (rgb_matrix_indicators_exec_halt() == false) return false;
   if (rgb_matrix_indicators_firmware_map() == false) return false;
   if (rgb_matrix_indicators_mouse_button_indicator() == false) return false;
   if (rgb_matrix_indicators_layer_mod_overlay() == false) return false;
@@ -137,9 +133,6 @@ void housekeeping_task_user(void) {
   
   housekeeping_task_fade_matrix();
   housekeeping_task_status_led();
-
-  // exec halt last
-  housekeeping_task_exec_halt();
 
   return;
 }

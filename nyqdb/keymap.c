@@ -12,7 +12,7 @@ enum custom_keycodes {
 // compat to wired, override wireless relation key
 #ifndef COMMUNITY_MODULE_WIRELESS_ENABLE
 # define BT_MENU KC_NO
-# define ZSA_SHP MT(MOD_LSFT | MOD_LCTL, KC_H)
+# define ZSA_SHP KC_NO
 #endif
 
 const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
