@@ -10,7 +10,6 @@
 #    error "this file contains ZSA Voyager only magic number constants"
 #endif
 
-#include "addons/exec_halt/exec_halt.h"
 #include "addons/firmware_map/firmware_map.h"
 #include "addons/rgb_matrix/color_palette.h"
 
@@ -137,7 +136,6 @@ bool process_record_macro_firmware(const uint16_t keycode, const keyrecord_t * c
   
   // Firmware  
   if (base_code == KC_F) return firmware_map_main_keyrecord(record);
-  if (base_code == KC_H) return exec_halt_invoke_halt_keyrecord(record);
     
   // Color Palette
   if (base_code == KC_C) return color_palette_main_keyrecord(record);
