@@ -28,7 +28,7 @@
             } 
         }, 
         "usb": {
-            "max_power": 400,
+            "max_power": 480,
             "polling_interval": 1,
             "suspend_wakeup_delay": 0
         },
