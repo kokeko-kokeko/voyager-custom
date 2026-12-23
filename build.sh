@@ -21,6 +21,10 @@ if [ "${branch}" = "main" ]
 then
      # special on main, non-hash name
      declare -r branch_basename="_____main_____${basename}"
+elif [ "${branch}" = "devel" ]
+then
+     # special on devel, non-hashed name
+     declare -r branch_basename="_____devel_____${basename}"
 else
      # branch first for sort
      declare -r branch_basename="__${branch_id}__${basename}"
