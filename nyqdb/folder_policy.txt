@@ -1,0 +1,5 @@
+basic folder policy
+
+addons   : only qmk hook function source, same as qmk module style
+core_ext : provide addtional API style for extend qmk
+user     : qmk _usar function and setting function
