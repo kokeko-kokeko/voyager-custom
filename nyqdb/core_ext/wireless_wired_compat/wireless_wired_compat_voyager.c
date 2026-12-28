@@ -22,10 +22,10 @@
 
 static fast_timer_t update_trigger;
 
-static bool usb_connected;
-static bool ble_connected;
-static bool ble_connecting;
-static uint8_t target_ble_bank;
+static bool usb_connected_cached;
+static bool ble_connected_cached;
+static bool ble_connecting_cached;
+static uint8_t target_ble_bank_cached;
 #endif
 
 void press_wireless_ble_menu_key(bool pressed){
@@ -52,7 +52,7 @@ void press_wireless_ship_key(bool pressed) {
 
 bool is_usb_connected(void) {
 #ifdef COMMUNITY_MODULE_WIRELESS_ENABLE
-    return usb_connected;
+    return usb_connected_cached;
 #else
     // fixed for wired
     return true;
@@ -61,7 +61,7 @@ bool is_usb_connected(void) {
 
 bool is_ble_connected(void) {
 #ifdef COMMUNITY_MODULE_WIRELESS_ENABLE
-    return ble_connected;
+    return ble_connected_cached;
 #else
     // fixed for wired
     return false;
@@ -71,7 +71,7 @@ bool is_ble_connected(void) {
 
 bool is_ble_connecting(void) {
 #ifdef COMMUNITY_MODULE_WIRELESS_ENABLE
-    return ble_connecting;
+    return ble_connecting_cached;
 #else
     // fixed for wired
     return false;
@@ -80,7 +80,7 @@ bool is_ble_connecting(void) {
 
 uint8_t get_target_ble_bank(void) {
 #ifdef COMMUNITY_MODULE_WIRELESS_ENABLE
-    return target_ble_bank;
+    return target_ble_bank_cached;
 #else
     // fixed for wired
     return 0;
@@ -92,10 +92,10 @@ void keyboard_post_init_wireless_wired_compat(void) {
 #ifdef COMMUNITY_MODULE_WIRELESS_ENABLE
     update_trigger = timer_read_fast() + CONNECT_PROBE_INIT;
 
-    usb_connected = false;
-    ble_connected = false;
-    ble_connecting = false;
-    target_ble_bank = 0;
+    usb_connected_cached = false;
+    ble_connected_cached = false;
+    ble_connecting_cached = false;
+    target_ble_bank_cached = 0;
 #endif
 }
 
@@ -107,30 +107,30 @@ void housekeeping_task_wireless_wired_compat(void) {
     update_trigger += CONNECT_PROBE_DELAY;
 
     if (usb_connected_state()) {
-        usb_connected = true;
-        ble_connected = false;
-        ble_connecting = false;
-        target_ble_bank = 0;
+        usb_connected_cached = true;
+        ble_connected_cached = false;
+        ble_connecting_cached = false;
+        target_ble_bank_cached = 0;
 
         return;
     }
 
-    usb_connected = false;
-    ble_connected = false;
-    ble_connecting = false;
+    usb_connected_cached = false;
+    ble_connected_cached = false;
+    ble_connecting_cached = false;
 
     for (uint8_t bank = 0; bank < ZSA_BLE_BANK_COUNT; bank++) {
         uint8_t state = zsa_wireless_ble_bank_view(bank);
 
         if (state == ZSA_BLE_BANK_VIEW_CONNECTED) {
-            ble_connected = true;
-            target_ble_bank = bank;
+            ble_connected_cached = true;
+            target_ble_bank_cached = bank;
             return;
         }
 
         if (state == ZSA_BLE_BANK_VIEW_CONNECTING) {
-            ble_connecting = true;
-            target_ble_bank = bank;
+            ble_connecting_cached = true;
+            target_ble_bank_cached = bank;
             return;
         }
     }
