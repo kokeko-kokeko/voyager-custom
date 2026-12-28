@@ -10,6 +10,7 @@
 #include "addons/layer/layer_bluetooth_menu.h"
 #include "addons/layer/layer_caps_word.h"
 #include "addons/layer/layer_poweroff.h"
+#include "addons/rgb_matrix/ble_status_overlay.h"
 #include "addons/rgb_matrix/color_palette.h"
 #include "addons/rgb_matrix/layer_mod_overlay.h"
 #include "addons/rgb_matrix/mouse_button_indicator.h"
@@ -86,6 +87,7 @@ bool rgb_matrix_indicators_user(void) {
   if (rgb_matrix_indicators_color_palette() == false) return false;
   if (rgb_matrix_indicators_firmware_map() == false) return false;
   if (rgb_matrix_indicators_mouse_button_indicator() == false) return false;
+  if (rgb_matrix_indicators_ble_status_overlay() == false) return false;
   if (rgb_matrix_indicators_layer_mod_overlay() == false) return false;
   if (rgb_matrix_indicators_pos_press_overlay() == false) return false;
 
