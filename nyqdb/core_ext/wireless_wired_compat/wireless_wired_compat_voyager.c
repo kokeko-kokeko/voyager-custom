@@ -134,6 +134,5 @@ void housekeeping_task_wireless_wired_compat(void) {
             return;
         }
     }
-
 #endif
 }
