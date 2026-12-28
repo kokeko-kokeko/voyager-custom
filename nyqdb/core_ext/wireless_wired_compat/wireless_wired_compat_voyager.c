@@ -39,11 +39,51 @@ void press_wireless_ship_key(bool pressed) {
 #endif
 }
 
+bool is_usb_connected(void) {
+#ifdef COMMUNITY_MODULE_WIRELESS_ENABLE
+    return false;
+#else
+    return true;
+#endif
+}
 
-void keyboard_post_init_wireless_wired_compat(void) {
+bool is_ble_connected(void) {
+#ifdef COMMUNITY_MODULE_WIRELESS_ENABLE
+    return false;
+#else
+    // fixed for wired
+    return false;
+#endif
 
 }
 
+bool is_ble_connecting(void) {
+#ifdef COMMUNITY_MODULE_WIRELESS_ENABLE
+    return false;
+#else
+    // fixed for wired
+    return false;
+#endif
+}
+
+uint8_t get_target_ble_bank(void) {
+#ifdef COMMUNITY_MODULE_WIRELESS_ENABLE
+    return 0;
+#else
+    // fixed for wired
+    return 0;
+#endif
+}
+
+
+void keyboard_post_init_wireless_wired_compat(void) {
+#ifdef COMMUNITY_MODULE_WIRELESS_ENABLE
+
+#endif
+}
+
 void housekeeping_task_wireless_wired_compat(void) {
-    
+#ifdef COMMUNITY_MODULE_WIRELESS_ENABLE
+
+#endif
 }
