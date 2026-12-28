@@ -1,0 +1,39 @@
+#include QMK_KEYBOARD_H
+#include "version.h"
+#define MOON_LED_LEVEL LED_LEVEL
+#ifndef ZSA_SAFE_RANGE
+#define ZSA_SAFE_RANGE SAFE_RANGE
+#endif
+
+// module safe-guard
+#if !(defined(KEYBOARD_zsa_wireless_voyager) || defined(KEYBOARD_zsa_voyager))
+#    error "this file contains ZSA Voyager only magic number constants"
+#endif
+
+#include "wireless_wired_compat.h"
+
+#ifdef COMMUNITY_MODULE_WIRELESS_ENABLE
+#include "wireless.h"
+#endif
+
+void press_wireless_ble_menu_key(bool pressed){
+#ifdef COMMUNITY_MODULE_WIRELESS_ENABLE
+    keyrecord_t record = {
+        .event.pressed = pressed,
+        .event.time = timer_read()
+    };
+
+    process_record_wireless(BLE_MENU, &record);
+#endif
+}
+
+void press_wireless_ship_key(bool pressed) {
+#ifdef COMMUNITY_MODULE_WIRELESS_ENABLE
+    keyrecord_t record = {
+        .event.pressed = pressed,
+        .event.time = timer_read()
+    };
+
+    process_record_wireless(ZSA_SHIP_MODE, &record);
+#endif
+}

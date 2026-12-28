@@ -6,12 +6,9 @@
 #endif
 
 #include "core_ext/layer/virt_layer.h"
+#include "core_ext/wireless_wired_compat/wireless_wired_compat.h"
 
 #include "layer_bluetooth_menu.h"
-
-#ifdef COMMUNITY_MODULE_WIRELESS_ENABLE
-
-#include "wireless.h"
 
 static bool layer_active;
 
@@ -23,24 +20,7 @@ layer_state_t layer_state_set_layer_bluetooth_menu(layer_state_t state) {
     if (virt_layer_state_cmp(state, VIRT_LAYER_Bluetooth_Menu) == layer_active) return state;
     layer_active = !(layer_active);
 
-    keyrecord_t record = {
-        .event.pressed = layer_active,
-        .event.time = timer_read()
-    };
-
-    process_record_wireless(BLE_MENU, &record);
+    press_wireless_ble_menu_key(layer_active);
 
     return state;
 }
-
-#else
-
-void keyboard_post_init_layer_bluetooth_menu(void) {
-
-}
-
-layer_state_t layer_state_set_layer_bluetooth_menu(layer_state_t state) {
-    return state;
-}
-
-#endif
