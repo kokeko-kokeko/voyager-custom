@@ -16,10 +16,10 @@
 #include "wireless.h"
 #endif
 
-void press_wireless_ble_menu_key(bool press){
+void press_wireless_ble_menu_key(bool pressed){
 #ifdef COMMUNITY_MODULE_WIRELESS_ENABLE
     keyrecord_t record = {
-        .event.pressed = press,
+        .event.pressed = pressed,
         .event.time = timer_read()
     };
 
@@ -27,10 +27,10 @@ void press_wireless_ble_menu_key(bool press){
 #endif
 }
 
-void press_wireless_ship_key(bool press) {
+void press_wireless_ship_key(bool pressed) {
 #ifdef COMMUNITY_MODULE_WIRELESS_ENABLE
     keyrecord_t record = {
-        .event.pressed = press,
+        .event.pressed = pressed,
         .event.time = timer_read()
     };
 
