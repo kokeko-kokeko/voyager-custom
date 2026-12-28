@@ -12,6 +12,7 @@
 
 #include "wireless_wired_compat.h"
 
+// only wireless side code, wired only basic nothing to do
 #ifdef COMMUNITY_MODULE_WIRELESS_ENABLE
 #include "wireless.h"
 #endif
