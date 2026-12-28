@@ -38,3 +38,12 @@ void press_wireless_ship_key(bool pressed) {
     process_record_wireless(ZSA_SHIP_MODE, &record);
 #endif
 }
+
+
+void keyboard_post_init_wireless_wired_compat(void) {
+
+}
+
+void housekeeping_task_wireless_wired_compat(void) {
+    
+}

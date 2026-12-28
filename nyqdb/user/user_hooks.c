@@ -20,6 +20,7 @@
 #include "core_ext/layer/virt_layer.h"
 #include "core_ext/rgb_matrix/fade_matrix.h"
 #include "core_ext/status_led/status_led.h"
+#include "core_ext/wireless_wired_compat/wireless_wired_compat.h"
 
 // access to voyager system-side flag
 //extern keyboard_config_t keyboard_config;
@@ -50,6 +51,7 @@ void keyboard_post_init_user(void) {
   // core_ext
   keyboard_post_init_fade_matrix();
   keyboard_post_init_status_led();
+  keyboard_post_init_wireless_wired_compat();
 }
 
 void matrix_scan_user(void) {
@@ -133,6 +135,7 @@ void housekeeping_task_user(void) {
   
   housekeeping_task_fade_matrix();
   housekeeping_task_status_led();
+  housekeeping_task_wireless_wired_compat();
 
   return;
 }
