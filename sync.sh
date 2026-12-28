@@ -63,7 +63,7 @@ read ahead behind <<< $(git rev-list --left-right --count main...origin/main)
 [ $ahead -ne 0 ] && echo -en "\033[1;33m ahead: $ahead,"
 [ $behind -ne 0 ] && echo -en "\033[1;31m behind: $behind,"
 [ $ahead -eq 0 ] && [ $behind -eq 0 ] && echo -en "\033[1;32m up to date,"
-echo -e "\033[0m from origin"
+echo -e "\033[0m from remote/main"
 
 #git --no-pager status
 git --no-pager diff --stat origin/main main
@@ -73,7 +73,7 @@ read ahead behind <<< $(git rev-list --left-right --count devel...origin/devel)
 [ $ahead -ne 0 ] && echo -en "\033[1;33m ahead: $ahead,"
 [ $behind -ne 0 ] && echo -en "\033[1;31m behind: $behind,"
 [ $ahead -eq 0 ] && [ $behind -eq 0 ] && echo -en "\033[1;32m up to date,"
-echo -e "\033[0m from origin"
+echo -e "\033[0m from remote/devel"
 
 #git --no-pager status
 git --no-pager diff --stat origin/devel devel
