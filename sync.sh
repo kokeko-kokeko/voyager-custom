@@ -49,7 +49,7 @@ pushd qmk_firmware > /dev/null
     git --no-pager diff --stat upstream/firmware25 firmware25 -- ':(exclude).gitmodules' ':(exclude)modules/zsa/' 
 popd > /dev/null
 
-echo -e "\e[;32m---- check user side code (origin - upstream) ----\e[m"
+echo -e "\e[;32m---- check user side code (origin/main - upstream/main) ----\e[m"
 read ahead behind <<< $(git rev-list --left-right --count origin/main...upstream/main)
 [ $ahead -ne 0 ] && echo -en "\033[1;33m ahead: $ahead,"
 [ $behind -ne 0 ] && echo -en "\033[1;31m behind: $behind,"
@@ -58,7 +58,7 @@ echo -e "\033[0m from upstream"
 
 [ $ahead -ne 0 ] && echo " suppress diff display, too many code added"
 
-echo -e "\e[;32m---- check user side code (local - origin) ----\e[m"
+echo -e "\e[;32m---- check user side code (local/main - remote/main) ----\e[m"
 read ahead behind <<< $(git rev-list --left-right --count main...origin/main)
 [ $ahead -ne 0 ] && echo -en "\033[1;33m ahead: $ahead,"
 [ $behind -ne 0 ] && echo -en "\033[1;31m behind: $behind,"
@@ -67,6 +67,16 @@ echo -e "\033[0m from origin"
 
 #git --no-pager status
 git --no-pager diff --stat origin/main main
+
+echo -e "\e[;32m---- check user side code (local/devel - remote/devel) ----\e[m"
+read ahead behind <<< $(git rev-list --left-right --count devel...origin/devel)
+[ $ahead -ne 0 ] && echo -en "\033[1;33m ahead: $ahead,"
+[ $behind -ne 0 ] && echo -en "\033[1;31m behind: $behind,"
+[ $ahead -eq 0 ] && [ $behind -eq 0 ] && echo -en "\033[1;32m up to date,"
+echo -e "\033[0m from origin"
+
+#git --no-pager status
+git --no-pager diff --stat origin/devel devel
 
 echo -e "\e[;32m---- check user side code each local branch (local - origin) ----\e[m"
 for branch in $(git branch --list '*/*' --format='%(refname:short)')
