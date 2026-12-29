@@ -21,7 +21,7 @@
 #include "core_ext/layer/virt_layer.h"
 #include "core_ext/rgb_matrix/fade_matrix.h"
 #include "core_ext/status_led/status_led.h"
-#include "core_ext/wireless_wired_compat/wireless_wired_compat.h"
+#include "core_ext/wireless/wireless_wired_compat.h"
 
 // access to voyager system-side flag
 //extern keyboard_config_t keyboard_config;
