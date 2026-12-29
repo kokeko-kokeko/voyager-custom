@@ -3,13 +3,13 @@
 
 case "${1}" in
      # use symlink alias for easy read
-     "v3" | "v3_wireless" | "v3-wireless")
+     "v3" | "v3_wireless" | "v3-wireless" | "wireless")
           # the layout that I do it. V3
           declare -r vendor="zsa"
           declare -r product="wireless_voyager"
           declare -r keymap="v3_wireless"
           ;;
-     "v3_wired" | "v3-wired")
+     "v3_wired" | "v3-wired" | "wired")
           # the layout that I do it. V3
           declare -r vendor="zsa"
           declare -r product="voyager"
