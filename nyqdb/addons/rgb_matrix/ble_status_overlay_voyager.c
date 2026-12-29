@@ -39,11 +39,11 @@ bool rgb_matrix_indicators_ble_status_overlay(void) {
     rgb_matrix_set_color(22, 0, 0, 0);
     rgb_matrix_set_color(23, 0, 0, 0);
 
-    rgb_matrix_set_color(44, 0, 0, 0);
-    rgb_matrix_set_color(45, 0, 0, 0);
-    rgb_matrix_set_color(46, 0, 0, 0);
-    rgb_matrix_set_color(47, 0, 0, 0);
-    rgb_matrix_set_color(48, 0, 0, 0);
+    //rgb_matrix_set_color(44, 0, 0, 0);
+    //rgb_matrix_set_color(45, 0, 0, 0);
+    //rgb_matrix_set_color(46, 0, 0, 0);
+    //rgb_matrix_set_color(47, 0, 0, 0);
+    //rgb_matrix_set_color(48, 0, 0, 0);
 
     return true;
 }
