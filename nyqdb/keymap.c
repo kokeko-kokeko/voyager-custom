@@ -13,7 +13,9 @@ enum custom_keycodes {
   // default wireless, nothng to do
 #else
   // compat to wired, override wireless relation key
+  #define BLE_MENU KC_NO
   #define BT_MENU KC_NO
+  #define ZSA_SHIP_MODE KC_NO
   #define ZSA_SHP KC_NO
 #endif
 
