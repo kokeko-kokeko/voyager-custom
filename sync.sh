@@ -68,15 +68,18 @@ echo -e "\033[0m from remote/main"
 #git --no-pager status
 git --no-pager diff --stat origin/main main
 
-echo -e "\e[;32m---- check user side code (local/devel - remote/devel) ----\e[m"
-read ahead behind <<< $(git rev-list --left-right --count devel...origin/devel)
-[ $ahead -ne 0 ] && echo -en "\033[1;33m ahead: $ahead,"
-[ $behind -ne 0 ] && echo -en "\033[1;31m behind: $behind,"
-[ $ahead -eq 0 ] && [ $behind -eq 0 ] && echo -en "\033[1;32m up to date,"
-echo -e "\033[0m from remote/devel"
+if git show-ref --verify --quiet refs/heads/devel
+then
+    echo -e "\e[;32m---- check user side code (local/devel - remote/devel) ----\e[m"
+    read ahead behind <<< $(git rev-list --left-right --count devel...origin/devel)
+    [ $ahead -ne 0 ] && echo -en "\033[1;33m ahead: $ahead,"
+    [ $behind -ne 0 ] && echo -en "\033[1;31m behind: $behind,"
+    [ $ahead -eq 0 ] && [ $behind -eq 0 ] && echo -en "\033[1;32m up to date,"
+    echo -e "\033[0m from remote/devel"
 
-#git --no-pager status
-git --no-pager diff --stat origin/devel devel
+    #git --no-pager status
+    git --no-pager diff --stat origin/devel devel
+fi
 
 echo -e "\e[;32m---- check user side code each local branch (local - origin) ----\e[m"
 for branch in $(git branch --list '*/*' --format='%(refname:short)')
