@@ -6,7 +6,7 @@
 #endif
 
 #include "core_ext/layer/virt_layer.h"
-#include "core_ext/wireless_wired_compat/wireless_wired_compat.h"
+#include "core_ext/wireless/wireless_wired_compat.h"
 
 #include "layer_poweroff.h"
 

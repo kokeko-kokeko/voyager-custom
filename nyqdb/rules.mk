@@ -26,7 +26,7 @@ SRC += core_ext/layer/virt_layer.c
 SRC += core_ext/pos/get_pos_from_keyrecord_voyager.c
 SRC += core_ext/rgb_matrix/fade_matrix.c
 SRC += core_ext/status_led/status_led_voyager.c
-SRC += core_ext/wireless_wired_compat/wireless_wired_compat_voyager.c
+SRC += core_ext/wireless/wireless_wired_compat_voyager.c
 
 SRC += user/tap_hold_settings.c
 SRC += user/user_hooks.c

@@ -10,7 +10,7 @@
 #    error "this file contains ZSA Voyager only magic number constants"
 #endif
 
-#include "core_ext/wireless_wired_compat/wireless_wired_compat.h"
+#include "core_ext/wireless/wireless_wired_compat.h"
 
 bool rgb_matrix_indicators_ble_status_overlay(void) {
     if (is_usb_connected()) {
