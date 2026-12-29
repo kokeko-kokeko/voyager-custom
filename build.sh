@@ -6,7 +6,7 @@
 #
 
 # parm for path, filename
-source ./__conf_case.sh
+source ./__conf_case.inc
 
 # filename
 declare -r basename="${vendor}_${product}_${keymap}"
