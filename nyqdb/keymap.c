@@ -9,10 +9,12 @@ enum custom_keycodes {
   RGB_SLD = ZSA_SAFE_RANGE,
 };
 
-// compat to wired, override wireless relation key
-#ifndef COMMUNITY_MODULE_WIRELESS_ENABLE
-# define BT_MENU KC_NO
-# define ZSA_SHP KC_NO
+#ifdef COMMUNITY_MODULE_WIRELESS_ENABLE
+  // default wireless, nothng to do
+#else
+  // compat to wired, override wireless relation key
+  #define BT_MENU KC_NO
+  #define ZSA_SHP KC_NO
 #endif
 
 const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
