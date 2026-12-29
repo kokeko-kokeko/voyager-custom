@@ -81,31 +81,31 @@ then
     git --no-pager diff --stat origin/devel devel
 fi
 
-echo -e "\e[;32m---- check user side code each local branch (local - origin) ----\e[m"
-for branch in $(git branch --list '*/*' --format='%(refname:short)')
-do
-    echo -e "\033[1;36m==== $branch ====\033[0m"
-    read ahead behind <<< $(git rev-list --left-right --count $branch...origin/$branch)
-    [ $ahead -ne 0 ] && echo -en "\033[1;33m ahead: $ahead,"
-    [ $behind -ne 0 ] && echo -en "\033[1;31m behind: $behind,"
-    [ $ahead -eq 0 ] && [ $behind -eq 0 ] && echo -en "\033[1;32m up to date,"
-    echo -e "\033[0m from origin"
+#echo -e "\e[;32m---- check user side code each local branch (local - origin) ----\e[m"
+#for branch in $(git branch --list '*/*' --format='%(refname:short)')
+#do
+#    echo -e "\033[1;36m==== $branch ====\033[0m"
+#    read ahead behind <<< $(git rev-list --left-right --count $branch...origin/$branch)
+#    [ $ahead -ne 0 ] && echo -en "\033[1;33m ahead: $ahead,"
+#    [ $behind -ne 0 ] && echo -en "\033[1;31m behind: $behind,"
+#    [ $ahead -eq 0 ] && [ $behind -eq 0 ] && echo -en "\033[1;32m up to date,"
+#    echo -e "\033[0m from origin"
+#
+#    git --no-pager diff --stat origin/$branch $branch
+#done
 
-    git --no-pager diff --stat origin/$branch $branch
-done
-
-echo -e "\e[;32m---- check user side code each local branch (branch - main) ----\e[m"
-for branch in $(git branch --list '*/*' --format='%(refname:short)')
-do
-    echo -e "\033[1;35m==== $branch ====\033[0m"
-    read ahead behind <<< $(git rev-list --left-right --count $branch...main)
-    [ $ahead -ne 0 ] && echo -en "\033[1;33m ahead: $ahead,"
-    [ $behind -ne 0 ] && echo -en "\033[1;31m behind: $behind,"
-    [ $ahead -eq 0 ] && [ $behind -eq 0 ] && echo -en "\033[1;32m up to date,"
-    echo -e "\033[0m from main"
-
-    git --no-pager diff --stat main $branch
-done
+#echo -e "\e[;32m---- check user side code each local branch (branch - main) ----\e[m"
+#for branch in $(git branch --list '*/*' --format='%(refname:short)')
+#do
+#    echo -e "\033[1;35m==== $branch ====\033[0m"
+#    read ahead behind <<< $(git rev-list --left-right --count $branch...main)
+#    [ $ahead -ne 0 ] && echo -en "\033[1;33m ahead: $ahead,"
+#    [ $behind -ne 0 ] && echo -en "\033[1;31m behind: $behind,"
+#    [ $ahead -eq 0 ] && [ $behind -eq 0 ] && echo -en "\033[1;32m up to date,"
+#    echo -e "\033[0m from main"
+#
+#    git --no-pager diff --stat main $branch
+#done
 
 #echo -e "\e[;32m---- check user side code remote (stable - main) ----\e[m"
 #for branch in $(git branch --remote --list 'origin/stable/*' --format='%(refname:short)')
