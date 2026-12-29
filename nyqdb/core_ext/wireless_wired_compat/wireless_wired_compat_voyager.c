@@ -12,8 +12,9 @@
 
 #include "wireless_wired_compat.h"
 
-#define CONNECT_PROBE_INIT 199
-#define CONNECT_PROBE_DELAY 499
+#define CONNECT_PROBE_INIT 149
+#define CONNECT_PROBE_DELAY 251
+#define CONNECT_PROBE_DELAY_EXTRA 1249
 
 // only wireless side code, wired only basic nothing to do
 #ifdef COMMUNITY_MODULE_WIRELESS_ENABLE
@@ -107,6 +108,8 @@ void housekeeping_task_wireless_wired_compat(void) {
     update_trigger += CONNECT_PROBE_DELAY;
 
     if (usb_connected_state()) {
+        update_trigger += CONNECT_PROBE_DELAY_EXTRA;
+
         usb_connected_cached = true;
         ble_connected_cached = false;
         ble_connecting_cached = false;
@@ -123,6 +126,8 @@ void housekeeping_task_wireless_wired_compat(void) {
         uint8_t state = zsa_wireless_ble_bank_view(bank);
 
         if (state == ZSA_BLE_BANK_VIEW_CONNECTED) {
+            update_trigger += CONNECT_PROBE_DELAY_EXTRA;
+
             ble_connected_cached = true;
             target_ble_bank_cached = bank;
             return;
