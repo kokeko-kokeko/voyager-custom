@@ -250,8 +250,9 @@ bool rgb_matrix_indicators_firmware_map(void) {
   const uint8_t q = h >> 1;
   const uint8_t o = q >> 1;
 
-  // exec halt module clear and write halt status, reach here
-  
+  // clear
+  rgb_matrix_set_color_all(0, 0, 0);
+
   //layer indication
   rgb_matrix_set_color(23, f, f, 0);
   rgb_matrix_set_color(25, f, f, 0);
