@@ -69,13 +69,11 @@
                 "speed": 0
             },
             "animations": {
-                "breathing": true,
-                "cycle_left_right": true,
-                "flower_blooming": true,
-
                 "alphas_mods": false,
                 "gradient_up_down": false,
                 "gradient_left_right": false,
+
+                "breathing": true,
                 
                 "band_sat": false,
                 "band_val": false,
@@ -84,6 +82,8 @@
                 "band_spiral_sat": false,
                 "band_spiral_val": false,
                 "cycle_all": false,
+
+                "cycle_left_right": true,
                 
                 "cycle_up_down": false,
                 "rainbow_moving_chevron": false,
@@ -94,6 +94,8 @@
                 "dual_beacon": false,
                 "rainbow_beacon": false,
                 "rainbow_pinwheels": false,
+
+                "flower_blooming": true,
                 
                 "raindrops": false,
                 "jellybean_raindrops": false,
