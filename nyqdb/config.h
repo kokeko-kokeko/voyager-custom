@@ -15,12 +15,12 @@
 #define SERIAL_NUMBER "nyqdb/GH_addtional_mod"
 
 // wireless voyager power save
-// sleep after fade matix (3min)
-// hibernate 30 min
+// sleep after fade matix (5min)
+// hibernate 60 min
 #undef ZSA_SLEEP_TIMEOUT_MS
 #undef ZSA_HIBERNATE_TIMEOUT_MS
-#define ZSA_SLEEP_TIMEOUT_MS 180000
-#define ZSA_HIBERNATE_TIMEOUT_MS 1800000
+#define ZSA_SLEEP_TIMEOUT_MS 300000
+#define ZSA_HIBERNATE_TIMEOUT_MS 3600000
 
 // custom debounce logic
 // history-based time domain bit-and/or debounce logic
