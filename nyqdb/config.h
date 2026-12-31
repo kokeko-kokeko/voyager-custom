@@ -1,5 +1,5 @@
 #define USB_SUSPEND_WAKEUP_DELAY 0
-#define SERIAL_NUMBER "nyqdb/AzXlEe"
+#define SERIAL_NUMBER "nyqdb/Rj0Vxa"
 #define LAYER_STATE_16BIT
 
 #define RGB_MATRIX_STARTUP_SPD 60
@@ -15,10 +15,12 @@
 #define SERIAL_NUMBER "nyqdb/GH_addtional_mod"
 
 // wireless voyager power save
+// sleep after fade matix (5min)
+// hibernate 60 min
 #undef ZSA_SLEEP_TIMEOUT_MS
-#define ZSA_SLEEP_TIMEOUT_MS 180000
 #undef ZSA_HIBERNATE_TIMEOUT_MS
-#define ZSA_HIBERNATE_TIMEOUT_MS 1800000
+#define ZSA_SLEEP_TIMEOUT_MS 300000
+#define ZSA_HIBERNATE_TIMEOUT_MS 3600000
 
 // custom debounce logic
 // history-based time domain bit-and/or debounce logic
@@ -65,12 +67,6 @@
 
 //#define MAX_DEFERRED_EXECUTORS 8
 #define TRANSIENT_EEPROM_SIZE 256
-
-// normal 250ms, more margin for KVM switch, 
-// change boot animation system
-#define OS_DETECTION_DEBOUNCE 499
-//#define OS_DETECTION_KEYBOARD_RESET
-//#define OS_DETECTION_SINGLE_REPORT
 
 #undef USE_CIE1931_CURVE
 #define USE_CIE1931_CURVE
