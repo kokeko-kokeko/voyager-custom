@@ -110,7 +110,6 @@ bool pre_process_record_user(uint16_t keycode, keyrecord_t *record) {
 bool process_record_zsa_oryx(uint16_t keycode, keyrecord_t *record);
 
 bool process_record_user(uint16_t keycode, keyrecord_t *record) {
-  // if (process_record_fade_matrix(keycode, record) == false) return false;
   // addons
 
   // core_ext

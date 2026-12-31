@@ -21,7 +21,7 @@ static fast_timer_t fade_tamrix_trigger = (UINT32_MAX / 2) - 1;
 static const fast_timer_t fade_matrix_activate_delay = 31; // use prime
 static const fast_timer_t fade_matrix_activate_dim_key_add_delay = 1249; // when dimmed more slow start-up
 static const fast_timer_t fade_matrix_repeat_delay = 7; // use prime
-static const fast_timer_t fade_matrix_dimming_delay = 8009; // fixed
+static const fast_timer_t fade_matrix_dimming_delay = 4999; // fixed
 static const fast_timer_t fade_matrix_dimming_repeat_add_delay = 12; // fixed
 static const fast_timer_t fade_matrix_off_delay = 59999; // 1min, fixed valiable
 
@@ -121,93 +121,6 @@ bool pre_process_record_fade_matrix(uint16_t keycode, keyrecord_t *record) {
     activate_fade_matrix();
     if (fade_matrix_dimmed) fade_tamrix_trigger += fade_matrix_activate_dim_key_add_delay;  // keep dim on start up
   }
-  return true;
-}
-
-bool process_record_fade_matrix(uint16_t keycode, keyrecord_t *record) {
-  // RGB inc/dec no eeprom override
-  // always return false (sometime use upedge)
-  if (keycode == QK_UNDERGLOW_HUE_UP) {
-    if (record->event.pressed) {
-      fade_matrix_target.hsv.h++;
-    }
-    
-    return false;
-  }
-  
-  if (keycode == QK_UNDERGLOW_HUE_DOWN) {
-    if (record->event.pressed) {
-      fade_matrix_target.hsv.h--;
-    }
-    
-    return false;
-  }
-  
-  if (keycode == QK_UNDERGLOW_SATURATION_UP) {
-    if (record->event.pressed) {
-      fade_matrix_target.hsv.s = qadd8(fade_matrix_target.hsv.s, 1);
-    }
-    
-    return false;
-  }
-  
-  if (keycode == QK_UNDERGLOW_SATURATION_DOWN) {
-    if (record->event.pressed) {
-      fade_matrix_target.hsv.s = qsub8(fade_matrix_target.hsv.s, 1);
-    }
-    
-    return false;
-  }
-  
-  if (keycode == QK_UNDERGLOW_VALUE_UP) {
-    if (record->event.pressed) {
-      fade_matrix_target.hsv.v = qadd8(fade_matrix_target.hsv.v, 1);
-    }
-    
-    return false;
-  }
-  
-  if (keycode == QK_UNDERGLOW_VALUE_DOWN) {
-    if (record->event.pressed) {
-      fade_matrix_target.hsv.v = qsub8(fade_matrix_target.hsv.v, 1);
-    }
-    
-    return false;
-  }
-  
-  if (keycode == QK_UNDERGLOW_SPEED_UP) {
-    if (record->event.pressed) {
-      fade_matrix_target.speed = qadd8(fade_matrix_target.speed, 1);
-    }
-    
-    return false;
-  }
-  
-  if (keycode == QK_UNDERGLOW_SPEED_DOWN) {
-    if (record->event.pressed) {
-      fade_matrix_target.speed = qsub8(fade_matrix_target.speed, 1);
-    }
-    
-    return false;
-  }
-  
-  if (keycode == QK_UNDERGLOW_TOGGLE) {
-    if (record->event.pressed) {
-      fade_matrix_target.enable = !(fade_matrix_target.enable);
-    }
-    
-    return false;
-  }
-  
-  if (keycode == QK_UNDERGLOW_MODE_NEXT) {
-    if (record->event.pressed) {
-      fade_matrix_target.mode++;
-      if (!(fade_matrix_target.mode < RGB_MATRIX_EFFECT_MAX)) fade_matrix_target.mode = 1;
-    }
-    
-    return false;
-  }
-  
   return true;
 }
 
