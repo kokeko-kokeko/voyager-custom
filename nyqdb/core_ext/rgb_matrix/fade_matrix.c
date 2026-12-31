@@ -19,11 +19,11 @@
 // fade color system
 static fast_timer_t fade_tamrix_trigger = (UINT32_MAX / 2) - 1;
 static const fast_timer_t fade_matrix_activate_delay = 31; // use prime
-static const fast_timer_t fade_matrix_activate_dim_key_add_delay = 1249; // when dimmed more slow start-up
+static const fast_timer_t fade_matrix_activate_dim_key_add_delay = 997; // when dimmed more slow start-up
 static const fast_timer_t fade_matrix_repeat_delay = 7; // use prime
-static const fast_timer_t fade_matrix_dimming_delay = 4999; // fixed
+static const fast_timer_t fade_matrix_dimming_delay = 10007; // fixed
 static const fast_timer_t fade_matrix_dimming_repeat_add_delay = 12; // fixed
-static const fast_timer_t fade_matrix_off_delay = 59999; // 1min, fixed valiable
+static const fast_timer_t fade_matrix_off_delay = 49999; // total 1min, fixed valiable
 
 // system side rgb
 extern rgb_config_t rgb_matrix_config;
