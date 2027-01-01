@@ -10,6 +10,8 @@
 #    error "this file contains ZSA Voyager only magic number constants"
 #endif
 
+#include "core_ext/layer/virt_layer.h"
+
 #include "wireless_wired_compat.h"
 
 #define CONNECT_PROBE_INIT 149
@@ -19,6 +21,7 @@
 // only wireless side code, wired only basic nothing to do
 #ifdef COMMUNITY_MODULE_WIRELESS_ENABLE
 #include "usb_util.h"
+#include "status_layer.h"
 #include "wireless.h"
 
 static fast_timer_t update_trigger;
@@ -140,4 +143,20 @@ void housekeeping_task_wireless_wired_compat(void) {
         }
     }
 #endif
+}
+
+bool rgb_matrix_indicators_wireless_wired_compat(void) {
+#ifdef COMMUNITY_MODULE_WIRELESS_ENABLE
+    bool enable_battery = virt_layer_state_is(VIRT_LAYER_Battery_Status_L) ||
+                          virt_layer_state_is(VIRT_LAYER_Battery_Status_R);
+    
+    if (enable_battery) {
+        zsa_wireless_status_render();
+        
+        // disp only
+        return false;
+    }     
+#endif
+    // reach here noting to do
+    return true;
 }
