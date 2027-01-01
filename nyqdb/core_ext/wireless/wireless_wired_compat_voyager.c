@@ -152,12 +152,12 @@ bool rgb_matrix_indicators_wireless_wired_compat(void) {
         return false;
     }
 
-    if (virt_layer_state_is(VIRT_LAYER_Battery_Status_L)) {
+    if (virt_layer_state_is(VIRT_LAYER_Power_Management_L)) {
         rgb_matrix_set_color_all(0, 0, 0);
         return false;
     }
 
-    if (virt_layer_state_is(VIRT_LAYER_Battery_Status_R)) {
+    if (virt_layer_state_is(VIRT_LAYER_Power_Management_R)) {
         zsa_wireless_status_render();
         
         // disp only
