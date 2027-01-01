@@ -11,3 +11,5 @@ uint8_t get_target_ble_bank(void);
 
 void keyboard_post_init_wireless_wired_compat(void);
 void housekeeping_task_wireless_wired_compat(void);
+
+bool rgb_matrix_indicators_wireless_wired_compat(void);

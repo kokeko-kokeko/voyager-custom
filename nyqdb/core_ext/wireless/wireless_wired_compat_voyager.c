@@ -141,3 +141,8 @@ void housekeeping_task_wireless_wired_compat(void) {
     }
 #endif
 }
+
+bool rgb_matrix_indicators_wireless_wired_compat(void) {
+
+    return true;
+}

@@ -86,6 +86,7 @@ bool rgb_matrix_indicators_user(void) {
   // manual ordering (high layer on first, overlay last)
   if (rgb_matrix_indicators_color_palette() == false) return false;
   if (rgb_matrix_indicators_firmware_map() == false) return false;
+  if (rgb_matrix_indicators_wireless_wired_compat() == false) return false;
   if (rgb_matrix_indicators_mouse_button_indicator() == false) return false;
   if (rgb_matrix_indicators_ble_status_overlay() == false) return false;
   if (rgb_matrix_indicators_layer_mod_overlay() == false) return false;
