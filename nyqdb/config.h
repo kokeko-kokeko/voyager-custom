@@ -22,15 +22,6 @@
 #define ZSA_SLEEP_TIMEOUT_MS 120000
 #define ZSA_HIBERNATE_TIMEOUT_MS 3600000
 
-// Battery guage
-//#define ZSA_STATUS_GAUGE_LEDS 6
-#define ZSA_STATUS_GAUGE_LEFT_FIRST 0
-#define ZSA_STATUS_GAUGE_RIGHT_FIRST 26
-
-#define ZSA_STATUS_BG_R 0
-#define ZSA_STATUS_BG_G 0
-#define ZSA_STATUS_BG_B 0
-
 // custom debounce logic
 // history-based time domain bit-and/or debounce logic
 // HIST_AND_DEBOUNCE -> rise (press) margin
