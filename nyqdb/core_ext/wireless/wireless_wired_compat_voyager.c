@@ -147,11 +147,25 @@ void housekeeping_task_wireless_wired_compat(void) {
 
 bool rgb_matrix_indicators_wireless_wired_compat(void) {
 #ifdef COMMUNITY_MODULE_WIRELESS_ENABLE
-    bool enable_battery = virt_layer_state_is(VIRT_LAYER_Battery_Status_L) ||
-                          virt_layer_state_is(VIRT_LAYER_Battery_Status_R);
-    
-    if (enable_battery) {
+    if (virt_layer_state_is(VIRT_LAYER_Poweroff)) {
+        rgb_matrix_set_color_all(0, 0, 0);
+        return false;
+    }
+
+    if (virt_layer_state_is(VIRT_LAYER_Power_Management_L)) {
+        const uint8_t f = rgb_matrix_get_val();
+
+        rgb_matrix_set_color_all(0, 0, 0);
+        rgb_matrix_set_color(26, f, 0, 0);
+
+        return false;
+    }
+
+    if (virt_layer_state_is(VIRT_LAYER_Power_Management_R)) {
+        const uint8_t f = rgb_matrix_get_val();
+
         zsa_wireless_status_render();
+        rgb_matrix_set_color(5, f, 0, 0);
         
         // disp only
         return false;

@@ -40,8 +40,8 @@ enum virt_layer_num {
   VIRT_LAYER_R_pinky_1,
   VIRT_LAYER_R_pinky_2,
 
-  VIRT_LAYER_Battery_Status_L,
-  VIRT_LAYER_Battery_Status_R,
+  VIRT_LAYER_Power_Management_L,
+  VIRT_LAYER_Power_Management_R,
 
   VIRT_LAYER_Mouse_Upper_L,
   VIRT_LAYER_Mouse_Upper_R, 
