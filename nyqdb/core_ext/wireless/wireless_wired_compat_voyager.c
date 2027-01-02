@@ -163,34 +163,67 @@ bool rgb_matrix_indicators_wireless_wired_compat(void) {
         return false;
     }
 
-    if (virt_layer_state_is(VIRT_LAYER_Power_Management_L)) {
+    // ref, wireless module status_layer.c
+    // void zsa_wireless_status_render(void)
+    const bool disp_left = virt_layer_state_is(VIRT_LAYER_Power_Management_L);
+    const bool disp_right = virt_layer_state_is(VIRT_LAYER_Power_Management_R);
+    const bool disp_or = disp_left || disp_right;
+
+    if (disp_or) {
         const uint8_t f = rgb_matrix_get_val();
         const uint8_t h = f >> 1;
         const uint8_t q = h >> 1;
-        const uint8_t o = q >> 1;
-        
-        rgb_matrix_set_color_all(0, o, 0);
-        rgb_matrix_set_color( 5, f, 0, 0);
-        rgb_matrix_set_color(23, q, 0, 0);
-        rgb_matrix_set_color(26, q, 0, 0);
+        //const uint8_t o = q >> 1;
 
+        if (zsa_wireless_battery_fresh()) {
+            // battery info OK, clear disp only
+            rgb_matrix_set_color_all(0, 0, 0);
+        } else {
+            // battery info error, disp red and exit
+            rgb_matrix_set_color_all(h, 0, 0);
+            return false;
+        }
+
+        uint8_t left  = zsa_wireless_battery_soc();
+        uint8_t right = zsa_wireless_battery_right_soc();
+        
+        if (left <= 100) {
+            if (disp_left) {
+                zsa_wireless_status_draw_gauge(44, left);
+            }
+
+            if (disp_right) {
+                zsa_wireless_status_draw_gauge(6, left);
+            }
+        }
+        /* 0 is unknown here too — see telemetry_battery(). */
+        if (right > 0 && right <= 100) {
+            if (disp_left) {
+                zsa_wireless_status_draw_gauge(32, right);
+            }
+
+            if (disp_right) {
+                zsa_wireless_status_draw_gauge(18, right);
+            }
+        }
+
+        // button guide
+        if (disp_left) {
+            rgb_matrix_set_color( 5, f, 0, 0);
+            rgb_matrix_set_color(23, q, 0, 0);
+            rgb_matrix_set_color(26, q, 0, 0);
+        }
+
+        if (disp_right) {
+            rgb_matrix_set_color( 5, q, 0, 0);
+            rgb_matrix_set_color(26, f, 0, 0);
+            rgb_matrix_set_color(44, q, 0, 0);
+        }
+
+        // if disp terminate here
         return false;
     }
 
-    if (virt_layer_state_is(VIRT_LAYER_Power_Management_R)) {
-        const uint8_t f = rgb_matrix_get_val();
-        const uint8_t h = f >> 1;
-        const uint8_t q = h >> 1;
-        
-        zsa_wireless_status_render();
-        rgb_matrix_set_color( 5, q, 0, 0);
-        rgb_matrix_set_color(26, f, 0, 0);
-        rgb_matrix_set_color(44, q, 0, 0);
-        
-        // disp only
-        return false;
-    }
-    
     // ble status overlay on normal layer
     if (usb_connected_cached) {
         return true;
