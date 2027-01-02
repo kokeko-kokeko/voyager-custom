@@ -149,8 +149,11 @@ bool rgb_matrix_indicators_wireless_wired_compat(void) {
 #ifdef COMMUNITY_MODULE_WIRELESS_ENABLE
     if (virt_layer_state_is(VIRT_LAYER_Poweroff)) {
         const uint8_t f = rgb_matrix_get_val();
+        const uint8_t h = f >> 1;
+        const uint8_t q = h >> 1;
+        const uint8_t o = q >> 1;
 
-        rgb_matrix_set_color_all(0, 0, 0);
+        rgb_matrix_set_color_all(o, o, 0);
         rgb_matrix_set_color( 5, f, 0, 0);
         rgb_matrix_set_color(23, f, 0, 0);
         rgb_matrix_set_color(26, f, 0, 0);
@@ -163,8 +166,9 @@ bool rgb_matrix_indicators_wireless_wired_compat(void) {
         const uint8_t f = rgb_matrix_get_val();
         const uint8_t h = f >> 1;
         const uint8_t q = h >> 1;
+        const uint8_t o = q >> 1;
         
-        rgb_matrix_set_color_all(0, 0, 0);
+        rgb_matrix_set_color_all(0, o, 0);
         rgb_matrix_set_color( 5, f, 0, 0);
         rgb_matrix_set_color(23, q, 0, 0);
         rgb_matrix_set_color(26, q, 0, 0);
