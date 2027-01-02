@@ -127,7 +127,9 @@ static const uint8_t tri_layer_tbl_v_v_v[][3] = {
     {VIRT_LAYER_Bluetooth_Menu, VIRT_LAYER_R_thumb_3, VIRT_LAYER_R_thumb_4},
 
     // poweroff
-    {VIRT_LAYER_Poweroff, VIRT_LAYER_Power_Management_L, VIRT_LAYER_Power_Management_R}
+    {VIRT_LAYER_Poweroff, VIRT_LAYER_Power_Management_L, VIRT_LAYER_Power_Management_R},
+    {VIRT_LAYER_Poweroff, VIRT_LAYER_Power_Management_L, VIRT_LAYER_L_thumb_4},
+    {VIRT_LAYER_Poweroff, VIRT_LAYER_Power_Management_R, VIRT_LAYER_R_thumb_4}
 };
 
 #define TRI_LAYER_COUNT (sizeof(tri_layer_tbl_v_v_v) / sizeof(tri_layer_tbl_v_v_v[0]))
