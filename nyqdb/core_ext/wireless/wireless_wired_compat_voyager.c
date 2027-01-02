@@ -152,7 +152,9 @@ bool rgb_matrix_indicators_wireless_wired_compat(void) {
 
         rgb_matrix_set_color_all(0, 0, 0);
         rgb_matrix_set_color( 5, f, 0, 0);
+        rgb_matrix_set_color(23, f, 0, 0);
         rgb_matrix_set_color(26, f, 0, 0);
+        rgb_matrix_set_color(44, f, 0, 0);
         
         return false;
     }
@@ -164,6 +166,7 @@ bool rgb_matrix_indicators_wireless_wired_compat(void) {
         
         rgb_matrix_set_color_all(0, 0, 0);
         rgb_matrix_set_color( 5, f, 0, 0);
+        rgb_matrix_set_color(23, q, 0, 0);
         rgb_matrix_set_color(26, q, 0, 0);
 
         return false;
@@ -177,6 +180,7 @@ bool rgb_matrix_indicators_wireless_wired_compat(void) {
         zsa_wireless_status_render();
         rgb_matrix_set_color( 5, q, 0, 0);
         rgb_matrix_set_color(26, f, 0, 0);
+        rgb_matrix_set_color(44, q, 0, 0);
         
         // disp only
         return false;
