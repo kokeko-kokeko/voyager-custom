@@ -147,10 +147,14 @@ void housekeeping_task_wireless_wired_compat(void) {
 
 bool rgb_matrix_indicators_wireless_wired_compat(void) {
 #ifdef COMMUNITY_MODULE_WIRELESS_ENABLE
+    // power management & poweroff
     if (virt_layer_state_is(VIRT_LAYER_Poweroff)) {
         const uint8_t f = rgb_matrix_get_val();
+        const uint8_t h = f >> 1;
+        const uint8_t q = h >> 1;
+        const uint8_t o = q >> 1;
 
-        rgb_matrix_set_color_all(0, 0, 0);
+        rgb_matrix_set_color_all(o, o, 0);
         rgb_matrix_set_color( 5, f, 0, 0);
         rgb_matrix_set_color(23, f, 0, 0);
         rgb_matrix_set_color(26, f, 0, 0);
@@ -163,8 +167,9 @@ bool rgb_matrix_indicators_wireless_wired_compat(void) {
         const uint8_t f = rgb_matrix_get_val();
         const uint8_t h = f >> 1;
         const uint8_t q = h >> 1;
+        const uint8_t o = q >> 1;
         
-        rgb_matrix_set_color_all(0, 0, 0);
+        rgb_matrix_set_color_all(0, o, 0);
         rgb_matrix_set_color( 5, f, 0, 0);
         rgb_matrix_set_color(23, q, 0, 0);
         rgb_matrix_set_color(26, q, 0, 0);
@@ -184,7 +189,35 @@ bool rgb_matrix_indicators_wireless_wired_compat(void) {
         
         // disp only
         return false;
-    }     
+    }
+    
+    // ble status overlay on normal layer
+    if (usb_connected_cached) {
+        return true;
+    }
+
+    if (ble_connected_cached) {
+        return true;
+    }
+
+    if (ble_connecting_cached) {
+        const uint8_t bank = target_ble_bank_cached;
+
+        rgb_matrix_set_color( 1 + bank, 0, 0, 0);
+        rgb_matrix_set_color( 7 + bank, 0, 0, 0);
+        rgb_matrix_set_color(13 + bank, 0, 0, 0);
+        //rgb_matrix_set_color(19 + bank, 0, 0, 0);
+        
+        return true;
+    }
+
+    // no connect (1 line)
+    //rgb_matrix_set_color(18, 0, 0, 0); 
+    rgb_matrix_set_color(19, 0, 0, 0);
+    rgb_matrix_set_color(20, 0, 0, 0);
+    rgb_matrix_set_color(21, 0, 0, 0);
+    rgb_matrix_set_color(22, 0, 0, 0);
+    rgb_matrix_set_color(23, 0, 0, 0);
 #endif
     // reach here noting to do
     return true;
