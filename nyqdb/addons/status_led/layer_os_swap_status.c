@@ -74,10 +74,13 @@ layer_state_t layer_state_set_layer_os_swap_status(layer_state_t state) {
       status_led(0b0100, led_pattern_on);
       status_led(0b1011, led_pattern_off);
       break;
-    case VIRT_LAYER_Power_Management_L:    
+    case VIRT_LAYER_Power_Management_L:
+      status_led(0b1000, led_pattern_on);
+      status_led(0b0111, led_pattern_off);
+      break;
     case VIRT_LAYER_Power_Management_R:
-      status_led(0b1100, led_pattern_on);
-      status_led(0b0011, led_pattern_off);
+      status_led(0b0100, led_pattern_on);
+      status_led(0b1011, led_pattern_off);
       break;
     case VIRT_LAYER_Mouse_Upper_L:
     case VIRT_LAYER_Mouse_Upper_R:
@@ -129,7 +132,8 @@ layer_state_t layer_state_set_layer_os_swap_status(layer_state_t state) {
       status_led(0b1010, led_pattern_off);
       break;
     case VIRT_LAYER_Poweroff:
-      status_led(0b1111, led_pattern_off);
+      status_led(0b1100, led_pattern_on);
+      status_led(0b0011, led_pattern_off);
       break;
 
     default:
